@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guia IBS/CBS na NFS-e</title>
+<meta name="description" content="Consulte os códigos de IBS/CBS (NBS, indicador de operação, CST e cClassTrib) do seu serviço e o passo a passo de emissão da NFS-e no Emissor Nacional.">
+<link rel="icon" type="image/svg+xml" href="img/elemento-branco.svg">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: faixa violeta no topo (marca Custom), consulta de serviço em destaque, depois os campos do portal passo a passo. */
+:root {
+  --violeta-01: #53318B; --violeta-02: #422A7D; --violeta-03: #29004B;
+  --cinza-01: #6D6E70; --cinza-02: #909294;
+  --bg: #FFFFFF; --bg-2: #F5F3F9; --bg-3: #ECE8F3; --fg: #29004B; --fg-2: #6D6E70; --fg-3: #909294;
+  --line: #DCD6E6; --accent: #53318B; --accent-2: #422A7D; --accent-fg: #FFFFFF; --accent-soft: #EFEAF6;
+  --info-bg: #E8F1FA; --info-line: #2B6CB0; --ok-bg: #E6F4EA; --ok-fg: #1E6B3A; --warn-bg: #FFF4E0; --warn-fg: #8A5A00;
+  --code-bg: #F1EDF7; --red-bg: #FDECEC; --red-fg: #A61B1B; --red-line: #D64545;
+  /* uma cor por seção (aba do menu + fundo leve da seção) */
+  --c-consulta: #53318B; --c-consulta-soft: #F3EFF9;
+  --c-campos: #0F766E; --c-campos-soft: #EBF6F4;
+  --c-manual: #2B6CB0; --c-manual-soft: #EAF1FA;
+  --c-prazos: #B45309; --c-prazos-soft: #FBF2E7;
+  --c-duvidas: #B8336A; --c-duvidas-soft: #FBEDF3;
+  --f-titulo: "Barlow Condensed", "Calibri", "Arial Narrow", sans-serif;
+  --f-texto: "Barlow", "Calibri", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17121F; --bg-2: #211A2C; --bg-3: #2B2238; --fg: #F1ECF8; --fg-2: #C5BDD2; --fg-3: #978FA6;
+  --line: #3B3149; --accent: #A98BDC; --accent-2: #C3ABEC; --accent-fg: #17121F; --accent-soft: #2E2440;
+  --info-bg: #1C2A3C; --info-line: #7FB0E6; --ok-bg: #16311F; --ok-fg: #8FD6A4; --warn-bg: #3A2C10; --warn-fg: #F2C56B;
+  --code-bg: #2B2238; --red-bg: #3B1A1A; --red-fg: #F39A9A; --red-line: #E06B6B; color-scheme: dark;
+  --c-consulta: #B79AE6; --c-consulta-soft: #1F1829;
+  --c-campos: #6FD3C4; --c-campos-soft: #142321;
+  --c-manual: #8DB9EA; --c-manual-soft: #161F2C;
+  --c-prazos: #F2B65E; --c-prazos-soft: #272015;
+  --c-duvidas: #F094BA; --c-duvidas-soft: #291A21;
+} }
+:root[data-theme="dark"] {
+  --bg: #17121F; --bg-2: #211A2C; --bg-3: #2B2238; --fg: #F1ECF8; --fg-2: #C5BDD2; --fg-3: #978FA6;
+  --line: #3B3149; --accent: #A98BDC; --accent-2: #C3ABEC; --accent-fg: #17121F; --accent-soft: #2E2440;
+  --info-bg: #1C2A3C; --info-line: #7FB0E6; --ok-bg: #16311F; --ok-fg: #8FD6A4; --warn-bg: #3A2C10; --warn-fg: #F2C56B;
+  --code-bg: #2B2238; --red-bg: #3B1A1A; --red-fg: #F39A9A; --red-line: #E06B6B; color-scheme: dark;
+  --c-consulta: #B79AE6; --c-consulta-soft: #1F1829;
+  --c-campos: #6FD3C4; --c-campos-soft: #142321;
+  --c-manual: #8DB9EA; --c-manual-soft: #161F2C;
+  --c-prazos: #F2B65E; --c-prazos-soft: #272015;
+  --c-duvidas: #F094BA; --c-duvidas-soft: #291A21;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-texto); font-size: 17px; line-height: 1.5; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--violeta-01); }
+h1, h2, h3, h4 { font-family: var(--f-titulo); text-transform: uppercase; letter-spacing: .01em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: 2rem; color: var(--fg); }
+h3 { font-size: 1.35rem; color: var(--fg); }
+h4 { font-size: 1.1rem; color: var(--accent); }
+p { margin: 0; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--f-titulo); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; font-weight: 600; color: var(--fg-3); }
+
+/* Topo */
+.hero { background: var(--violeta-01); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2rem); padding-bottom: 2.5rem; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.hero img.logo { width: 92px; height: auto; display: block; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); color: #fff; }
+.hero .lead { font-size: 1.15rem; margin-top: .75rem; max-width: 62ch; color: #EDE7F6; }
+.hero .meta { margin-top: 1rem; font-size: .95rem; color: #CFC2E6; }
+@media (max-width: 640px) { .hero .wrap { grid-template-columns: 1fr; gap: 1.25rem; } .hero img.logo { width: 76px; } }
+
+/* Navegação */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: .4rem; overflow-x: auto; padding-block: .5rem; scrollbar-width: none; }
+.nav a { white-space: nowrap; text-decoration: none; font-family: var(--f-titulo); text-transform: uppercase; font-weight: 600; font-size: .95rem; letter-spacing: .04em; padding: .45rem .8rem; border-radius: 999px; color: var(--sec); background: var(--sec-soft); border: 1px solid transparent; transition: background .15s, color .15s; }
+.nav a:hover, .nav a:focus-visible, .nav a.ativo { background: var(--sec); color: var(--bg); outline: none; }
+.nav a:focus-visible { border-color: var(--fg); }
+/* cor de cada seção: a aba do menu e o fundo leve da seção usam a mesma cor */
+[href="#consulta"], #consulta { --sec: var(--c-consulta); --sec-soft: var(--c-consulta-soft); }
+[href="#campos"], #campos { --sec: var(--c-campos); --sec-soft: var(--c-campos-soft); }
+[href="#manual"], #manual { --sec: var(--c-manual); --sec-soft: var(--c-manual-soft); }
+[href="#prazos"], #prazos { --sec: var(--c-prazos); --sec-soft: var(--c-prazos-soft); }
+[href="#duvidas"], #duvidas { --sec: var(--c-duvidas); --sec-soft: var(--c-duvidas-soft); }
+section[id] { background: var(--sec-soft, var(--bg)); }
+section[id] .eyebrow { color: var(--sec); }
+section[id] .sec-head h2 { border-left: 5px solid var(--sec); padding-left: .75rem; }
+
+section { padding-block: 3rem; }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: .5rem; margin-bottom: 1.5rem; max-width: 70ch; }
+.sec-head p { color: var(--fg-2); }
+
+/* Consulta */
+.regime { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1.25rem; }
+.regime .lbl { font-weight: 600; margin-right: .25rem; }
+.chip { font: inherit; font-size: .95rem; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search { position: relative; }
+.search input { width: 100%; font: inherit; font-size: 1.15rem; padding: .9rem 1rem .9rem 3rem; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); }
+.search input:focus { outline: none; border-color: var(--accent); }
+.search svg { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: var(--fg-3); }
+.sugest { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.sugest .lbl { font-size: .9rem; color: var(--fg-3); width: 100%; }
+.sugest .chip { font-size: .9rem; padding: .3rem .75rem; }
+.results { margin-top: 1rem; display: grid; gap: .4rem; }
+.results .hint { color: var(--fg-3); font-size: .95rem; }
+.rs { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; align-items: baseline; text-align: left; font: inherit; padding: .7rem .9rem; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 10px; cursor: pointer; }
+.rs:hover { border-color: var(--accent); background: var(--accent-soft); }
+.rs:focus-visible { outline: 2px solid var(--accent); }
+.rs .code { font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.rs .grp { grid-column: 2; font-size: .85rem; color: var(--fg-3); }
+
+/* Resultado do serviço */
+.card { margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); overflow: hidden; }
+.card-head { background: var(--accent-soft); padding: 1.25rem 1.5rem; display: grid; gap: .35rem; }
+.card-head .code { font-family: var(--f-titulo); font-weight: 700; font-size: 1.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.card-head h3 { text-transform: none; font-family: var(--f-texto); font-weight: 600; font-size: 1.2rem; letter-spacing: 0; }
+.card-head .sub { color: var(--fg-2); font-size: .95rem; }
+.card-body { padding: 1.25rem 1.5rem; display: grid; gap: 1.75rem; }
+@media (max-width: 640px) { .card-head, .card-body { padding: 1rem; } }
+.campo { display: grid; gap: .6rem; }
+.campo .campo-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; }
+.campo .num { font-family: var(--f-titulo); font-weight: 700; font-size: .9rem; color: var(--accent-fg); background: var(--accent); border-radius: 6px; padding: .1rem .45rem; }
+.campo .ajuda { color: var(--fg-2); font-size: .98rem; max-width: 72ch; }
+.resp { display: grid; gap: .5rem; }
+.opt { display: grid; grid-template-columns: auto 1fr auto; gap: .25rem .9rem; align-items: start; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.opt.sel { cursor: pointer; }
+.opt.sel:hover { border-color: var(--accent); }
+.opt.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.sel.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+.opt.sel.on .des::after { content: "Selecionado"; display: inline-block; margin-left: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.opt .cod { font-family: var(--f-titulo); font-weight: 700; font-size: 1.2rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.opt .des { min-width: 0; }
+.opt .des small { display: block; color: var(--fg-3); font-size: .88rem; margin-top: .15rem; }
+.opt .des .dica { display: block; color: var(--fg-2); font-size: .95rem; margin-top: .35rem; padding: .45rem .6rem; background: var(--bg-2); border-radius: 6px; }
+.opt .des .dica b { color: var(--accent); }
+.opt .tag { grid-column: 2; display: inline-flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+.tag span { font-size: .8rem; font-weight: 600; letter-spacing: .02em; padding: .12rem .5rem; border-radius: 6px; background: var(--bg-3); color: var(--fg-2); }
+.tag span.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.tag span.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.copy { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--bg); color: var(--fg-2); border-radius: 8px; padding: .3rem .6rem; cursor: pointer; white-space: nowrap; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.copy:focus-visible { outline: 2px solid var(--accent); }
+.resp-fixa { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; align-items: start; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; }
+.resp-fixa .sim, .resp-fixa .nao { font-family: var(--f-titulo); font-weight: 700; font-size: 1.2rem; text-transform: uppercase; }
+.resp-fixa .sim { color: var(--ok-fg); } .resp-fixa .nao { color: var(--accent); }
+.resp-fixa p { color: var(--fg-2); font-size: .98rem; }
+.note { border-left: 4px solid var(--info-line); background: var(--info-bg); padding: .7rem 1rem; border-radius: 0 8px 8px 0; font-size: .98rem; }
+.note.warn { border-left-color: var(--warn-fg); background: var(--warn-bg); }
+.exterior { border: 2px solid var(--red-line); border-radius: 12px; background: var(--red-bg); padding: 1rem 1.1rem; display: grid; gap: .75rem; }
+.exterior h4 { color: var(--red-fg); }
+.exterior .campo-h .num { background: var(--red-line); color: #fff; }
+.exterior p { color: var(--fg-2); font-size: .98rem; max-width: 72ch; }
+.exterior .opt { border-color: var(--red-line); }
+.exterior .opt .cod { color: var(--red-fg); }
+.exterior .lbl { font-family: var(--f-titulo); text-transform: uppercase; font-weight: 700; font-size: .95rem; color: var(--red-fg); letter-spacing: .03em; }
+.share { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem 1.5rem; border-top: 1px solid var(--line); background: var(--bg-2); font-size: .95rem; color: var(--fg-2); }
+.share code { background: var(--code-bg); padding: .15rem .45rem; border-radius: 6px; font-size: .9rem; word-break: break-all; }
+
+/* Campos passo a passo */
+.passos { display: grid; gap: 2.5rem; }
+.passo { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+.passo:last-child { border-bottom: 0; padding-bottom: 0; }
+.passo figure { margin: 0; border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.passo figure img { display: block; width: 100%; height: auto; }
+.passo figcaption { font-size: .85rem; color: var(--fg-3); padding: .5rem .75rem; border-top: 1px solid var(--line); background: var(--bg-2); display: flex; justify-content: space-between; gap: 1rem; }
+.passo figcaption b { color: var(--accent); font-weight: 600; }
+.manual .passo { gap: .75rem; padding-bottom: 1.75rem; }
+.manual .passo h3 { font-size: 1.2rem; }
+.manual .passo figure { max-width: 820px; border-width: 1px; border-color: var(--line); }
+.manual .passo .num { font-family: var(--f-titulo); font-weight: 700; font-size: 1rem; color: var(--accent-fg); background: var(--accent); border-radius: 6px; padding: .1rem .55rem; margin-right: .5rem; }
+.manual .obs { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .6rem .9rem; border-radius: 0 8px 8px 0; font-size: .98rem; color: var(--fg); }
+.manual .obs b { color: var(--accent); }
+.manual .link-consulta { display: inline-block; font-weight: 600; }
+.zoom { position: fixed; inset: 0; z-index: 30; background: rgba(20, 10, 40, .88); display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
+.zoom.on { display: flex; }
+.zoom img { max-width: 100%; max-height: 90vh; width: auto; height: auto; background: #fff; border-radius: 8px; }
+.zoom .fechar { position: absolute; top: calc(1rem + env(safe-area-inset-top, 0px)); right: calc(1rem + env(safe-area-inset-right, 0px)); font: inherit; background: #fff; color: var(--violeta-01); border: 0; border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font-weight: 600; }
+.passo .txt { display: grid; gap: .6rem; }
+.passo .txt p, .passo .txt li { color: var(--fg-2); font-size: 1rem; }
+.passo ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.passo b { color: var(--fg); }
+
+/* Prazos */
+.prazos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.prazo { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; display: grid; gap: .4rem; align-content: start; background: var(--bg); }
+.prazo .data { font-family: var(--f-titulo); font-weight: 700; font-size: 1.5rem; color: var(--accent); }
+.prazo p { color: var(--fg-2); font-size: .98rem; }
+
+/* FAQ */
+details { border: 1px solid var(--line); border-radius: 10px; padding: .2rem 1rem; }
+details + details { margin-top: .6rem; }
+summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
+summary:focus-visible { outline: 2px solid var(--accent); }
+details p { color: var(--fg-2); padding-bottom: .8rem; max-width: 75ch; }
+
+/* Rodapé */
+footer { background: var(--violeta-01); color: #EDE7F6; padding-block: 2.5rem; }
+footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; }
+footer img { width: 72px; height: auto; display: block; }
+footer p { font-size: .95rem; }
+footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85rem; }
+@media (max-width: 640px) { footer .wrap { grid-template-columns: 1fr; } }
+.toast { position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: .6rem 1rem; border-radius: 999px; font-size: .95rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.toast.on { opacity: 1; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/marca-branca.svg" alt="Custom Contabilidade">
+    <div>
+      <p class="eyebrow" style="color:#CFC2E6">Reforma Tributária · Emissor Nacional de NFS-e</p>
+      <h1>O que muda na sua nota fiscal de serviço</h1>
+      <p class="lead">O Portal Nacional da NFS-e ganhou campos novos de IBS e CBS. Aqui você consulta o seu serviço e vê exatamente o que marcar em cada campo, com a tela do portal ao lado.</p>
+      <p class="meta" id="meta-versao">Tabelas oficiais da Receita Federal e do Sistema Nacional NFS-e.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a href="#consulta">Consultar meu serviço</a>
+    <a href="#campos">Campos novos</a>
+    <a href="#manual">Manual de notas</a>
+    <a href="#prazos">Prazos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </div>
+</nav>
+
+<section id="consulta">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Passo 1</p>
+      <h2>Consulte o seu serviço</h2>
+      <p>Digite o nome do serviço que você presta ou o código de tributação nacional que já usa na nota (por exemplo, 17.19.01). Depois escolha o resultado para ver os códigos.</p>
+    </div>
+
+    <div class="regime" role="group" aria-label="Regime tributário da empresa">
+      <span class="lbl">Minha empresa é:</span>
+      <button class="chip" type="button" data-regime="simples" aria-pressed="true" id="reg-simples">Simples Nacional</button>
+      <button class="chip" type="button" data-regime="mei" aria-pressed="false" id="reg-mei">MEI</button>
+      <button class="chip" type="button" data-regime="normal" aria-pressed="false" id="reg-normal">Lucro Presumido</button>
+    </div>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="busca" placeholder="Ex.: contabilidade, desenvolvimento de software, consulta médica, 17.19.01" autocomplete="off" aria-label="Buscar serviço">
+    </div>
+    <div class="sugest" id="sugest">
+      <span class="lbl">Serviços mais procurados:</span>
+    </div>
+    <div class="results" id="results" aria-live="polite"></div>
+    <div id="detalhe"></div>
+  </div>
+</section>
+
+<section id="campos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Passo 2</p>
+      <h2>Os campos novos, um por um</h2>
+      <p>As telas abaixo são do Emissor Nacional (nfse.gov.br). Os campos aparecem na emissão da nota, logo depois dos dados do tomador e do serviço.</p>
+    </div>
+    <div class="passos" id="passos"></div>
+  </div>
+</section>
+
+<section id="manual">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Passo a passo completo</p>
+      <h2>Manual de emissão de notas fiscais</h2>
+      <p>Do login ao cancelamento, no Emissor Nacional (nfse.gov.br). Escolha o regime da sua empresa: alguns passos mudam.</p>
+    </div>
+    <div class="regime" role="group" aria-label="Regime tributário da empresa (manual)">
+      <span class="lbl">Minha empresa é:</span>
+      <button class="chip" type="button" data-regime="simples" aria-pressed="true">Simples Nacional</button>
+      <button class="chip" type="button" data-regime="mei" aria-pressed="false">MEI</button>
+      <button class="chip" type="button" data-regime="normal" aria-pressed="false">Lucro Presumido</button>
+    </div>
+    <div class="passos manual" id="manual-passos"></div>
+  </div>
+</section>
+
+<section id="prazos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Calendário</p>
+      <h2>Quando isso passa a ser obrigatório</h2>
+      <p>Em 2026 os valores de IBS e CBS na nota são apenas informativos. Quem cumpre as obrigações acessórias fica dispensado de recolher.</p>
+    </div>
+    <div class="prazos" id="prazos-lista"></div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2>Dúvidas comuns</h2>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/marca-branca.svg" alt="Custom Contabilidade">
+    <div>
+      <p>Ficou com dúvida sobre qual código usar? Fale com a equipe da Custom pelo seu canal de atendimento habitual. A escolha errada do código pode gerar rejeição da nota ou tributação indevida.</p>
+      <small id="rodape-fontes">Fontes: Portal DF-e (tabela cClassTrib), Sistema Nacional NFS-e (Anexo B NBS 2.0 e Anexo VIII de correlação), LC 214/2025. Este guia é orientativo e não substitui a análise do seu contador.</small>
+      <small>customcontabilidade.com.br · @custom.contabilidade</small>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DIACR = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(DIACR, '');
+
+  let DATA = null;
+  let regime = 'simples';
+  try { regime = localStorage.getItem('regime') || 'simples'; } catch (e) {}
+
+  // ---------- textos ----------
+  const REGIME_TXT = {
+    simples: {
+      nome: 'Simples Nacional',
+      preencher: 'Para o Simples Nacional o preenchimento é opcional em 2026 e passa a ser obrigatório em <b>01/01/2027</b> (01/03/2027 para processamento de dados, licenciamento de software, hospedagem, transporte coletivo municipal e plataformas digitais). Nossa orientação é marcar <b>Sim</b> e já preencher corretamente, assim a sua empresa se acostuma com as telas antes da obrigação.',
+      alerta: 'Optante do Simples Nacional (sem opção pelo regime híbrido) não recolhe IBS/CBS por fora: os tributos continuam dentro do DAS. Não existe CST ou cClassTrib próprio do Simples. Informe os códigos do serviço, como mostrado abaixo.'
+    },
+    mei: {
+      nome: 'MEI',
+      preencher: 'O MEI segue as datas do Simples Nacional: preenchimento opcional em 2026 e obrigatório a partir de <b>01/01/2027</b>. Nossa orientação é marcar <b>Sim</b> e já preencher corretamente.',
+      alerta: 'O MEI continua pagando o DAS-MEI em valor fixo. Os campos de IBS/CBS na nota são informativos. Não existe CST ou cClassTrib próprio do MEI: informe os códigos do serviço, como mostrado abaixo.'
+    },
+    normal: {
+      nome: 'Lucro Presumido',
+      preencher: 'Empresa do Lucro Presumido deve marcar <b>Sim</b>. Na NFS-e os campos de IBS/CBS são obrigatórios desde <b>01/10/2026</b> para os serviços em geral (Ato Conjunto RFB/CGIBS 4/2026). Até 31/12/2026 a nota não é rejeitada sem eles, mas a omissão é tratada como desconformidade.',
+      alerta: 'Em 2026 a CBS (0,9%) e o IBS (0,1%) aparecem destacados na nota em caráter informativo. Quem cumpre as obrigações acessórias fica dispensado do recolhimento (art. 348 da LC 214/2025).'
+    }
+  };
+  // Explicação em linguagem simples de cada indicador de operação (Anexo VII NFS-e; LC 214, art. 11)
+  const IO_DICA = {
+    '010101': 'Locação ou fornecimento de bem móvel (equipamento, veículo, máquina) em que o cliente retira o bem no seu estabelecimento.',
+    '010102': 'Locação ou fornecimento de bem móvel em que o cliente retira o bem em outro lugar, fora do seu estabelecimento.',
+    '010103': 'Locação ou fornecimento de bem móvel entregue no endereço do cliente (ou no endereço que ele indicar).',
+    '010106': 'Locação de bem móvel para empresa do regime regular com várias filiais, contratada de forma centralizada pela matriz.',
+    '020101': 'Venda, locação ou cessão de um imóvel, ou de direito sobre ele. O IBS vai para o município onde o imóvel está.',
+    '020102': 'Operação com imóvel de características especiais (ferrovia, rodovia, dutos, linhas de transmissão e similares).',
+    '020201': 'Serviço feito fisicamente no imóvel do cliente: obra, reforma, pintura, limpeza, manutenção predial, jardinagem, instalação. O IBS vai para o município do imóvel.',
+    '020202': 'Serviço feito fisicamente em imóvel de características especiais (ferrovia, rodovia, dutos, linhas de transmissão).',
+    '020301': 'Administração ou intermediação de imóvel: imobiliária, corretagem, administração de aluguel ou condomínio. O IBS vai para o município do imóvel.',
+    '020401': 'Locação ou direito de passagem em ferrovia, rodovia, postes, cabos, dutos e condutos.',
+    '030101': 'Atendimento presencial feito NO SEU estabelecimento: o cliente vem ao consultório, clínica, salão, academia ou escritório. É o caso mais comum de quem recebe o cliente.',
+    '030102': 'Atendimento presencial feito FORA do seu estabelecimento: na casa do cliente, na empresa dele, em hospital ou evento. O portal vai pedir o endereço do local.',
+    '040101': 'Organização de feira, congresso, show, exposição ou evento. O IBS vai para o município onde o evento acontece.',
+    '050101': 'Conserto, manutenção, instalação ou outro serviço feito em um bem (equipamento, veículo, móvel) dentro do seu estabelecimento ou oficina.',
+    '050102': 'Conserto, manutenção, instalação ou outro serviço feito em um bem no local do cliente (visita técnica, atendimento em campo).',
+    '050201': 'Serviços prestados dentro de porto.',
+    '060101': 'Transporte de passageiros. O IBS vai para o município onde a viagem começa.',
+    '070101': 'Transporte de carga. Informe o endereço de entrega da carga.',
+    '070102': 'Transporte de carga em que o local relevante é o da retirada da carga.',
+    '080101': 'Exploração de rodovia, ponte ou túnel (pedágio).',
+    '100101': 'Cessão de espaço para publicidade (outdoor, mídia, espaço em site), paga pelo anunciante. O IBS vai para o município do anunciante.',
+    '100102': 'Cessão de espaço para publicidade quando o anunciante está no exterior e o destinatário está no Brasil.',
+    '100301': 'Serviço intelectual, remoto ou feito à distância (contabilidade, consultoria, TI, marketing, advocacia, aulas e consultas online). O IBS vai para o município do cliente. Vale também quando um atendimento normalmente presencial foi feito online, mesmo que só em parte.',
+    '100302': 'Demais serviços quando o cliente está no exterior e o destinatário está no Brasil.',
+    '100501': 'Fornecimento de bem imaterial: licença de software, direitos, conteúdo digital. O IBS vai para o município do cliente.',
+    '130101': 'Transporte de gás natural por duto (capacidade de entrada).',
+    '130201': 'Transporte de gás natural por duto (capacidade de saída).'
+  };
+  // Data em que os campos passam a ser obrigatórios para o serviço, por regime (Atos Conjuntos RFB/CGIBS 4/2026 e 7/2026)
+  const SUB_MAR27 = ['01.03', '01.05', '01.09', '16.01'];
+  function dataObrig(s) {
+    const tardio = SUB_MAR27.includes(s.sub);
+    if (regime === 'normal') {
+      if (tardio) return '01/03/2027';
+      if (s.item === '99') return '01/01/2027';
+      return '01/10/2026';
+    }
+    return tardio ? '01/03/2027' : '01/01/2027';
+  }
+
+  const PASSOS = [
+    { img: 'img/1.png', alt: 'Tela do portal: Informações gerais, pergunta Preencher as informações IBS/CBS? com opções Sim e Não',
+      titulo: 'Preencher as informações IBS/CBS?',
+      html: '<p>É a pergunta que liga os campos novos. Marque <b>Sim</b>. Ao marcar, o portal exige data de competência igual ou posterior a 01/01/2026.</p><p id="passo1-regime"></p>' },
+    { img: 'img/2.png', alt: 'Tela do portal: Compras governamentais, pergunta A operação se trata de uma compra governamental? com opções Sim e Não',
+      titulo: 'A operação se trata de uma compra governamental?',
+      html: '<p>Só é <b>Sim</b> quando o tomador da nota é um órgão público: União, Estado, Distrito Federal, Município, autarquia ou fundação pública. Para clientes particulares e empresas privadas, marque <b>Não</b>.</p><p>Nas compras governamentais a lei prevê regra própria de alíquota e destinação da arrecadação (arts. 472 e 473 da LC 214/2025), por isso o portal pergunta. Ao marcar Sim, o portal pede o ente (União, Estado, DF ou Município) e o momento do pagamento.</p>' },
+    { img: 'img/3.png', alt: 'Tela do portal: Destinatário do serviço, pergunta Para fins de apuração do IBS/CBS, o destinatário é o próprio adquirente? com opções Sim e Não',
+      titulo: 'O destinatário é o próprio adquirente?',
+      html: '<p><b>Adquirente</b> é quem contrata e paga (o tomador da nota). <b>Destinatário</b> é quem de fato recebe o serviço. Na grande maioria das notas são a mesma pessoa: marque <b>Sim</b>.</p><p>Marque <b>Não</b> apenas quando outra pessoa recebe o serviço no lugar de quem contratou. Exemplo: uma empresa paga um curso ou uma consulta para um terceiro que não é funcionário dela. Em caso de dúvida, consulte a Custom.</p>' },
+    { img: 'img/4.png', alt: 'Tela do portal: campo Item da NBS correspondente ao serviço/fornecimento prestado',
+      titulo: 'Item da NBS correspondente ao serviço',
+      html: '<p>NBS é a Nomenclatura Brasileira de Serviços, uma lista nacional de códigos de serviço (parecida com o NCM dos produtos). Ela é obrigatória para o IBS/CBS e passa a conviver com o código de tributação nacional que você já usa.</p><p>Comece a digitar o código (ex.: 1.1302.21.00) ou a descrição e selecione na lista do portal. O código certo para o seu serviço está na <a href="#consulta">consulta do passo 1</a>.</p>' },
+    { img: 'img/5.png', alt: 'Tela do portal: campo Código indicador da operação, lista suspensa',
+      titulo: 'Código indicador da operação',
+      html: '<p>Informa que tipo de operação é a nota e onde o serviço é considerado prestado (isso define para qual município vai o IBS). Para prestação de serviço comum, use o código indicado na consulta do passo 1.</p><p>Quando a consulta mostra mais de uma opção, a diferença é o local onde o serviço foi feito. Exemplo de um dentista ou psicólogo:</p><ul><li><b>030101</b>: atendeu no próprio consultório.</li><li><b>030102</b>: atendeu fora do consultório (na casa do cliente, em hospital, em evento).</li><li><b>100301</b>: atendeu online, mesmo que só em parte.</li></ul><p>Para serviços intelectuais e remotos (contabilidade, consultoria, TI, marketing) o indicador é sempre o 100301.</p>' },
+    { img: 'img/6.png', alt: 'Tela do portal: grupo IBS/CBS com os campos Código de Situação Tributária e Código de Classificação Tributária',
+      titulo: 'Código de Situação Tributária e de Classificação Tributária',
+      html: '<p>O <b>CST</b> diz a situação geral (000 = tributação integral, 200 = alíquota reduzida, 410 = imunidade e não incidência, e assim por diante). O <b>cClassTrib</b> detalha o enquadramento e tem seis dígitos que começam com o CST.</p><p>Os dois precisam combinar. Escolha primeiro o CST e depois o cClassTrib indicado para o seu serviço na consulta do passo 1. Para a maioria dos serviços é <b>000</b> com <b>000001</b>. Profissões regulamentadas, saúde e educação têm códigos próprios com alíquota reduzida.</p>' }
+  ];
+
+  const PRAZOS = [
+    { data: '01/01/2026', t: 'Começa o ano-teste', p: 'CBS de 0,9% e IBS de 0,1% aparecem nas notas em caráter informativo. Campos opcionais no Emissor Nacional.' },
+    { data: '01/10/2026', t: 'Lucro Presumido: obrigatório', p: 'Empresas do Lucro Presumido precisam informar IBS/CBS na NFS-e dos serviços em geral (Ato Conjunto RFB/CGIBS 4/2026). Até 31/12/2026 a nota não é rejeitada, mas a omissão é desconformidade.' },
+    { data: '01/11/2026', t: 'Emissor Nacional para ME e EPP', p: 'Empresas do Simples passam a emitir NFS-e pelo Emissor Nacional (Res. CGSN 191/2026).' },
+    { data: '01/01/2027', t: 'Simples e MEI: obrigatório', p: 'Campos de IBS/CBS obrigatórios para optantes do Simples e MEI. PIS e COFINS são extintos e a CBS passa a valer em alíquota cheia para quem está fora do Simples.' },
+    { data: '01/03/2027', t: 'Serviços digitais e plataformas', p: 'Processamento de dados, licenciamento de software, hospedagem (itens 1.03, 1.05 e 1.09), transporte coletivo municipal (16.01) e plataformas digitais, em todos os regimes (Ato Conjunto 7/2026).' }
+  ];
+
+  const FAQ = [
+    { q: 'Vou pagar mais imposto por causa desses campos?', a: 'Não em 2026. Os valores de IBS e CBS na nota são informativos e quem cumpre as obrigações acessórias fica dispensado de recolher. Para o Simples Nacional e o MEI, os tributos continuam dentro do DAS. A mudança de carga tributária vem a partir de 2027 e será analisada pela Custom caso a caso.' },
+    { q: 'Sou do Simples Nacional. Preciso preencher em 2026?', a: 'Não é obrigatório em 2026: para o Simples e o MEI a obrigação começa em 01/01/2027 (01/03/2027 para software, processamento de dados, hospedagem, transporte coletivo municipal e plataformas). Mesmo assim a Custom orienta preencher desde já, porque em 2026 não há cobrança e é a melhor hora para aprender as telas. Se preferir não preencher agora, marque "Não" no primeiro campo.' },
+    { q: 'O código de tributação nacional que eu já uso mudou?', a: 'Não. Ele continua o mesmo. O que mudou é que agora a nota também pede o item NBS, o indicador da operação e o CST/cClassTrib do IBS/CBS. Este guia mostra esses códigos a partir do código que você já usa.' },
+    { q: 'Presto mais de um tipo de serviço. O que faço?', a: 'Consulte cada serviço separadamente no passo 1. Os códigos são por serviço, então uma nota de consultoria e uma nota de treinamento podem ter NBS e cClassTrib diferentes.' },
+    { q: 'A consulta mostrou mais de um cClassTrib. Qual eu uso?', a: 'A regra geral é a tributação integral (000 / 000001). Os códigos com redução (CST 200) só valem quando o serviço se enquadra exatamente na hipótese descrita, por exemplo serviço de saúde humana ou profissão regulamentada prestada por sociedade de profissionais. Se tiver dúvida, fale com a Custom antes de emitir.' },
+    { q: 'Meu cliente é do exterior. O que muda?', a: 'Serviço prestado para quem mora ou tem sede fora do Brasil, com o resultado usado lá fora, é exportação e não paga IBS nem CBS (art. 8º da LC 214/2025). Na nota, o indicador da operação passa a ser o de "adquirente no exterior" (100302 para serviços em geral) e o IBS/CBS fica com CST 410 e cClassTrib 410004. A consulta do passo 1 mostra esse caso em vermelho, abaixo dos códigos normais. Atenção: se o cliente está no exterior mas o serviço produz efeito no Brasil (imóvel, obra, evento, pessoa ou negócio localizado aqui), não é exportação e não há isenção; a nota segue os códigos normais, como para cliente do Brasil.' },
+    { q: 'Emiti uma nota com código errado. E agora?', a: 'Cancele a nota dentro do prazo permitido pelo município e emita outra com os códigos corretos. Se o prazo já passou, avise a Custom para avaliar a nota substituta.' },
+    { q: 'De onde vêm esses códigos?', a: 'Das tabelas oficiais: tabela de CST e cClassTrib publicada no Portal DF-e (Informe Técnico NF-e 2025.002), tabela NBS 2.0 e tabela de correlação entre a lista da LC 116, NBS, indicador de operação e cClassTrib publicadas pelo Sistema Nacional NFS-e (gov.br/nfse). O próprio portal avisa que a correlação é um trabalho inicial, sem validação automática, por isso vale conferir com o seu contador.' }
+  ];
+
+  const SUGESTOES = [
+    ['Contabilidade', '17.19.01'], ['Desenvolvimento de software', '01.01.01'], ['Suporte em informática', '01.07.01'], ['Consultoria', '17.01.01'],
+    ['Medicina', '04.01.01'], ['Odontologia', '04.12.01'], ['Psicologia', '04.16.01'], ['Fisioterapia', '04.08.02'], ['Nutrição', '04.10.01'],
+    ['Engenharia', '07.01.01'], ['Advocacia', '17.14.01'], ['Treinamento e cursos', '08.02.01'], ['Publicidade e marketing', '17.06.01'],
+    ['Limpeza', '07.10.01'], ['Obras e reformas', '07.02.01'], ['Manutenção de equipamentos', '14.01.01'], ['Estética e beleza', '06.02.01'],
+    ['Academia', '06.04.01'], ['Fotografia', '13.03.01'], ['Eventos', '17.10.01'], ['Transporte municipal', '16.02.01'], ['Agenciamento e corretagem', '10.05.01']
+  ];
+
+  // ---------- render estático ----------
+  function renderEstatico() {
+    $('#passos').innerHTML = PASSOS.map((p, i) => `
+      <article class="passo" id="campo-${i + 1}">
+        <div class="txt"><p class="eyebrow">Campo ${i + 1}</p><h3>${esc(p.titulo)}</h3></div>
+        <figure data-zoom="${p.img}" title="Toque para ampliar"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>
+        <div class="txt">${p.html}</div>
+      </article>`).join('');
+    const zoom = document.createElement('div');
+    zoom.className = 'zoom'; zoom.id = 'zoom'; zoom.setAttribute('role', 'dialog'); zoom.setAttribute('aria-label', 'Imagem ampliada');
+    zoom.innerHTML = '<button type="button" class="fechar">Fechar</button><img alt="">';
+    document.body.appendChild(zoom);
+    const fechar = () => { zoom.classList.remove('on'); zoom.querySelector('img').src = ''; };
+    zoom.addEventListener('click', fechar);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+    document.addEventListener('click', e => { const f = e.target.closest('[data-zoom]'); if (!f) return; const im = zoom.querySelector('img'); im.src = f.dataset.zoom; im.alt = f.querySelector('img').alt; zoom.classList.add('on'); });
+    $('#prazos-lista').innerHTML = PRAZOS.map(p => `<div class="prazo"><span class="data">${esc(p.data)}</span><h4>${esc(p.t)}</h4><p>${esc(p.p)}</p></div>`).join('');
+    $('#faq').innerHTML = FAQ.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+    const sg = $('#sugest');
+    for (const [nome, cod] of SUGESTOES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = nome; b.dataset.cod = cod;
+      b.addEventListener('click', () => { $('#busca').value = nome; abrir(cod, true); });
+      sg.appendChild(b);
+    }
+    aplicarRegime();
+  }
+
+  // ---------- manual de emissão: um fluxo por regime, baseado nos manuais oficiais da Custom ----------
+  // img: nome em site/img (sem .png). novo: campo da reforma (IBS/CBS). img2/cap2: segunda imagem (ex.: relatório do Nibo).
+  const CONSULTA = '<a class="link-consulta" href="#consulta">consulte o seu serviço no passo 1</a>';
+  const P_IBS = { t: 'Preencher as informações IBS/CBS?', img: 'm04', novo: true };
+  const P_NBS_NOVO = (img) => ({ t: 'Item da NBS', img, h: '<p>Selecione o código NBS conforme a atividade prestada. Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' });
+  const P_INDOP = { t: 'Código indicador da operação', img: '5', novo: true, h: '<p>Campo novo. Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
+  const P_CST = { t: 'IBS/CBS: situação e classificação tributária', img: '6', novo: true, h: '<p>Campos novos. Selecione primeiro o <b>CST</b> e depois o <b>cClassTrib</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
+  const P_RESUMO = { t: 'Conferir o resumo', h: '<p>Clicando em <b>Avançar</b>, o sistema apresenta um resumo da nota fiscal. Confira se todos os dados estão corretos. Se houver algo errado, clique em <b>Voltar</b>, no canto esquerdo, no final da página; ao voltar e avançar, os dados já preenchidos são perdidos.</p>' };
+  const P_EMITIR = { t: 'Emitir a NFS-e', img: 'm23', h: '<p>Se os dados estiverem corretos, clique em <b>Emitir NFS-e</b>, no canto direito, no final da página, e confira se a nota foi emitida.</p>' };
+  const P_BAIXAR = { t: 'Baixar e enviar ao cliente', h: '<p>Baixe os arquivos pelos botões <b>Baixar XML</b> e <b>Visualizar NFS-e</b> (indicados pelas setas na tela anterior) e envie para o seu cliente. Para conferir as notas emitidas anteriormente, clique em <b>NFS-e emitidas</b>.</p>' };
+  const P_CANCEL = [
+    { t: 'Menu Notas Emitidas', img: 'm25', h: '<p>Para conferir as notas emitidas no menu inicial ou cancelar alguma nota, clique no menu <b>Notas Emitidas</b>.</p>' },
+    { t: 'Lista de notas', img: 'm26', h: '<p>Aqui você confere todas as notas emitidas.</p>' },
+    { t: 'Cancelar uma nota', img: 'm27', h: '<p>Clique nos três pontinhos na lateral direita da nota e depois em <b>Cancelar NFS-e</b>.</p>' },
+    { t: 'Motivo e justificativa', img: 'm28', h: '<p>Selecione o motivo do cancelamento, escreva a justificativa e clique em <b>Cancelar NFS-e</b>.</p>' },
+    { t: 'Confirmação do cancelamento', img: 'm29', h: '<p>Confira o cancelamento pela mensagem que aparece em seguida.</p>' },
+    { t: 'Nota cancelada', img: 'm30', h: '<p>Notas canceladas aparecem com este ícone na coluna Situação do menu <b>Notas Emitidas</b>.</p>' }
+  ];
+  const OBS_EXTERIOR = '<div class="obs"><b>Cliente no exterior?</b> Marque "Exterior" e veja o bloco vermelho de exportação na consulta do seu serviço: os códigos de IBS/CBS mudam quando o serviço produz efeito fora do Brasil.</div>';
+
+  // Simples Nacional: manual oficial (itens 1 a 30) com os campos novos inseridos
+  const MANUAL_SIMPLES = [
+    { t: 'Acesse o Emissor Nacional', h: '<p>Entre em <a href="https://www.nfse.gov.br/EmissorNacional/Login" target="_blank" rel="noopener">nfse.gov.br/EmissorNacional/Login</a>.</p>' },
+    { t: 'Faça o login', img: 'm02', h: '<p>Entre com a sua senha de acesso ou com o certificado digital da empresa (para isso, instale o certificado no computador). Também é possível entrar com a conta gov.br.</p>' },
+    { t: 'Abra a emissão', img: 'm03', h: '<p>Clique em <b>Entrar</b>, vá ao menu <b>Acesso Rápido</b> e clique no ícone de nova NFS-e, destacado na tela.</p>' },
+    Object.assign({}, P_IBS, { h: '<p>Marque <b>Sim</b>. Para o Simples Nacional o preenchimento é opcional em 2026 e obrigatório a partir de 01/01/2027; a Custom orienta preencher desde já. Os campos novos que aparecem a seguir estão explicados na seção <a href="#campos">Campos novos</a>.</p>' }),
+    { t: 'Data de competência', img: 'm05', h: '<p>Informe a data da prestação do serviço. Com IBS/CBS marcado, a data precisa ser igual ou posterior a 01/01/2026.</p>' },
+    { t: 'Emitente da NFS-e', img: 'm06', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os seus dados estão corretos. Em "Opção no Simples Nacional" deve aparecer <b>Optante - Microempresa ou Empresa de Pequeno Porte (ME/EPP)</b>.</p>' },
+    { t: 'Regime de apuração dos tributos', img: 'm07', h: '<p>Selecione <b>Regime de apuração dos tributos federais e municipal pelo Simples Nacional</b>.</p>' },
+    { t: 'Compras governamentais', img: 'm08', h: '<p>Marque <b>Não</b>. Só marque <b>Sim</b> quando o tomador da nota for órgão público (União, Estado, Distrito Federal, Município, autarquia ou fundação). Veja o <a href="#campo-2">campo 2</a>.</p>' },
+    { t: 'Tomador do serviço', img: 'm09', h: '<p>Com os dados do seu cliente em mãos, informe se ele está ou não no Brasil e o CNPJ ou CPF; ao clicar na lupa, alguns dados são puxados automaticamente. Complete com telefone, e-mail e endereço.</p>' + OBS_EXTERIOR },
+    { t: 'Destinatário do serviço', img: 'm10', h: '<p>Marque <b>Sim</b>: quem contrata e paga é quem recebe o serviço. Marque <b>Não</b> só quando outra pessoa recebe o serviço no lugar de quem contratou. Veja o <a href="#campo-3">campo 3</a>.</p>' },
+    { t: 'Intermediário do serviço', img: 'm11', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
+    { t: 'Local da prestação', img: 'm12', h: '<p>Selecione o país e o município de onde o serviço está sendo prestado.</p>' },
+    { t: 'Código de tributação nacional', img: 'm13', h: '<p>Comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>. Ao digitar o CNAE ou a descrição, o sistema mostra o código a selecionar (no exemplo, Odontologia). Depois selecione o <b>código complementar municipal</b> correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', img: 'm14', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Cliente no exterior com serviço usado lá fora</b> é exportação: aí a resposta é <b>Sim</b> e os códigos de IBS/CBS seguem o bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
+    P_NBS_NOVO('4'),
+    P_INDOP,
+    { t: 'Descrição do serviço', img: 'm16', h: '<p>Descreva no campo <b>Descrição do Serviço</b> os detalhes da prestação de serviços realizada.</p>' },
+    { t: 'Informações complementares', img: 'm17', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b> e <b>Informações complementares</b> <b>não</b> devem ser preenchidos.</p>' },
+    { t: 'Valores do serviço', img: 'm18', h: '<p>Clique em <b>Avançar</b> e preencha o valor da nota fiscal, bem como os descontos oferecidos, se houver.</p>' },
+    { t: 'Tributação municipal (ISSQN)', img: 'm19', h: '<p>Em <b>retenção do recolhimento do ISSQN</b>, marque <b>Não</b>. Mantenha "Operação tributável" e "Nenhum" no regime especial, e <b>Não</b> nas demais perguntas.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b>.</div>' },
+    { t: 'Tributação federal', img: 'm20', h: '<p>Selecione <b>00 - Nenhum</b> em Situação Tributária de PIS/COFINS e <b>PIS/COFINS/CSLL Não Retidos</b> no tipo de retenção, como na tela.</p>' },
+    P_CST,
+    { t: 'Valor aproximado dos tributos', img: 'm21', h: '<p>Selecione <b>Informar alíquota do Simples Nacional</b> e preencha a alíquota da sua empresa.</p><div class="obs"><b>A alíquota do Simples sempre deve ser informada de acordo com o relatório enviado no Nibo.</b> No Nibo, clique para abrir o <b>RELATÓRIO SIMPLES NACIONAL</b>. Nele consta a apuração da empresa, em qual anexo, seção e tabela foi enquadrada. Em destaque amarelo está a <b>ALÍQUOTA DO SIMPLES NACIONAL</b>; na partilha constam os impostos que compõem a guia e, embaixo de cada um, suas alíquotas e valores.</div>', img2: 'm21-nibo', cap2: 'Relatório Simples Nacional no Nibo', alt2: 'Relatório Simples Nacional no Nibo com a alíquota destacada em amarelo e a partilha dos impostos' },
+    P_RESUMO, P_EMITIR, P_BAIXAR
+  ].concat(P_CANCEL);
+
+  // MEI: manual oficial do MEI (itens 1 a 13) com os campos novos inseridos
+  const MANUAL_MEI = [
+    { t: 'Acesse o Emissor Nacional e faça o login', img: 'mei01', h: '<p>Entre em <a href="https://www.nfse.gov.br/EmissorNacional/Login" target="_blank" rel="noopener">nfse.gov.br/EmissorNacional/Login</a>, insira o seu <b>CNPJ</b> e a <b>senha</b> e clique em <b>Entrar</b>.</p>' },
+    { t: 'Abra a emissão', img: 'mei02', h: '<p>No <b>Acesso Rápido</b>, clique no ícone de nova NFS-e, destacado na tela.</p>' },
+    Object.assign({}, P_IBS, { h: '<p>Marque <b>Sim</b>. Para o MEI o preenchimento é opcional em 2026 e obrigatório a partir de 01/01/2027; a Custom orienta preencher desde já. Os campos novos que aparecem a seguir estão explicados na seção <a href="#campos">Campos novos</a>.</p>' }),
+    { t: 'Data de competência', img: 'mei03', h: '<p>Insira a data da prestação do serviço.</p>' },
+    { t: 'Emitente da NFS-e', img: 'mei04', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os dados do seu MEI estão corretos. Em "Opção no Simples Nacional" deve aparecer <b>Optante - Microempreendedor Individual (MEI)</b>.</p>' },
+    { t: 'Compras governamentais', img: 'lp08', novo: true, h: '<p>Marque <b>Não</b>. Só marque <b>Sim</b> quando o tomador da nota for órgão público (União, Estado, Distrito Federal, Município, autarquia ou fundação). Veja o <a href="#campo-2">campo 2</a>.</p>' },
+    { t: 'Tomador do serviço', img: 'mei05', h: '<p>Com os dados do seu cliente em mãos, informe se ele está ou não no Brasil e insira o CNPJ ou CPF; ao clicar na lupa, alguns dados são puxados de forma automática. Marque a caixinha <b>Informar endereço</b> e complete os demais dados.</p>' + OBS_EXTERIOR },
+    { t: 'Destinatário do serviço', img: 'lp10', novo: true, h: '<p>Marque <b>Sim</b>: quem contrata e paga é quem recebe o serviço. Veja o <a href="#campo-3">campo 3</a>.</p>' },
+    { t: 'Intermediário do serviço', img: 'mei06', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
+    { t: 'Local da prestação e código de tributação nacional', img: 'mei07', h: '<p>Selecione o local da prestação de serviços. No campo <b>Código de Tributação Nacional</b>, digite o CNAE ou a atividade: o próprio sistema mostra o código que você deverá selecionar (no exemplo, 08.02.01 - Instrução e treinamento).</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', img: 'mei08', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Cliente no exterior com serviço usado lá fora</b> é exportação: aí a resposta é <b>Sim</b> e os códigos de IBS/CBS seguem o bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
+    { t: 'Descrição do serviço', img: 'mei09', h: '<p>Descreva no campo <b>Descrição do Serviço</b> os detalhes da prestação de serviços realizada: o serviço prestado, dados de contrato e demais dados que julgar necessários.</p>' },
+    { t: 'Item da NBS', img: 'mei10', h: '<p>No campo <b>Item da NBS correspondente ao serviço prestado</b>, digite o código NBS da sua atividade (no exemplo, 122051900 - Outros serviços de educação). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
+    P_INDOP,
+    { t: 'Informações complementares', img: 'mei11', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b> e <b>Informações complementares</b> <b>não</b> devem ser preenchidos.</p>' },
+    { t: 'Valores do serviço', img: 'mei12', h: '<p>Clique em <b>Avançar</b> e preencha o valor da nota fiscal, bem como os descontos oferecidos, se houver.</p>' },
+    { t: 'Tributação municipal (ISSQN)', img: 'mei13', h: '<p>Os dados desta tela <b>não devem ser alterados</b>: "Operação tributável", "Nenhum" no regime especial e <b>Não</b> em todas as perguntas. O portal avisa que a tributação federal não pode ser alterada porque os tributos são apurados pelo Simples Nacional.</p>' },
+    { t: 'Tributação federal', img: 'mei15', h: '<p>Esses campos você <b>não irá preencher</b>: deixe "Selecione..." na situação tributária de PIS/COFINS e os valores retidos em branco.</p>' },
+    P_CST,
+    { t: 'Valor aproximado dos tributos', img: 'mei14', h: '<p>Marque a última opção: <b>Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)</b>.</p>' },
+    P_RESUMO,
+    { t: 'Emitir, baixar e enviar ao cliente', img: 'mei16', h: '<p>Se os dados estiverem corretos, clique em <b>Emitir NFS-e</b>, no canto direito, no final da página, e confira se a nota foi emitida. Baixe os arquivos pelos botões <b>Baixar XML</b> e <b>Visualizar NFS-e</b> (setas) e envie para o seu cliente. Para conferir as notas emitidas anteriormente, clique em <b>NFS-e emitidas</b>.</p>' }
+  ].concat(P_CANCEL);
+
+  // Lucro Presumido: manual oficial revisado (PIS/COFINS por fora, retenções, IBS/CBS e valor aproximado)
+  const MANUAL_LP = [
+    { t: 'Acesse o Emissor Nacional', h: '<p>Entre em <a href="https://www.nfse.gov.br/EmissorNacional/Login" target="_blank" rel="noopener">nfse.gov.br/EmissorNacional/Login</a>.</p>' },
+    { t: 'Faça o login', img: 'm02', h: '<p>Entre com o <b>certificado digital</b> da empresa; para isso, instale o certificado no computador.</p>' },
+    { t: 'Abra a emissão', img: 'm03', h: '<p>Clique em <b>Entrar</b>, vá ao menu <b>Acesso Rápido</b> e clique no ícone de nova NFS-e, destacado na tela.</p>' },
+    Object.assign({}, P_IBS, { h: '<p>Clique em <b>Sim</b> para a opção de preencher as informações com IBS/CBS. Para o Lucro Presumido os campos são obrigatórios na NFS-e desde 01/10/2026. Os campos novos que aparecem a seguir estão explicados na seção <a href="#campos">Campos novos</a>.</p>' }),
+    { t: 'Data de competência', img: 'm05', h: '<p>Informe a data da prestação do serviço.</p>' },
+    { t: 'Emitente da NFS-e', img: 'lp06', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os dados do seu cadastro estão corretos.</p>' },
+    { t: 'Compras governamentais', img: 'lp08', h: '<p>Informe <b>Não</b>. Só marque <b>Sim</b> quando o tomador da nota for órgão público (União, Estado, Distrito Federal, Município, autarquia ou fundação). Veja o <a href="#campo-2">campo 2</a>.</p>' },
+    { t: 'Tomador do serviço', img: 'lp09', h: '<p>Com os dados do seu cliente em mãos, informe se ele está ou não no Brasil e o CNPJ ou CPF; ao clicar na lupa, alguns dados são puxados automaticamente. Complete com telefone, e-mail e endereço.</p>' + OBS_EXTERIOR },
+    { t: 'Destinatário do serviço', img: 'lp10', h: '<p>Logo em seguida, marque <b>Sim</b> para o destinatário do serviço. Veja o <a href="#campo-3">campo 3</a>.</p>' },
+    { t: 'Intermediário do serviço', img: 'm11', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
+    { t: 'Local da prestação e código de tributação nacional', img: 'lp13', h: '<p>Selecione o local da prestação de serviços (país e cidade). Em seguida, comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>: ao digitar o CNAE, o sistema mostra o código que você deverá selecionar (no exemplo, Medicina). Depois selecione o <b>código complementar municipal</b>.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', img: 'lp14', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
+    { t: 'Item da NBS', img: 'lp15', h: '<p>Preencha o NBS conforme a atividade (no exemplo, 123012200 - Serviços médicos especializados). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
+    P_INDOP,
+    { t: 'Descrição do serviço', img: 'lp16', h: '<p>Descreva no campo <b>Descrição do Serviço</b> os detalhes da prestação de serviços realizada.</p>' },
+    { t: 'Informações complementares', img: 'lp17', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b> e <b>Informações complementares</b> <b>não</b> devem ser preenchidos.</p>' },
+    { t: 'Valores do serviço', img: 'lp18', h: '<p>Clique em <b>Avançar</b> e preencha o valor da nota fiscal, bem como os descontos oferecidos, se houver.</p>' },
+    { t: 'Tributação municipal (ISSQN)', img: 'lp19', h: '<p>Os dados desta tela <b>não devem ser alterados</b>: "Operação tributável", "Nenhum" no regime especial e <b>Não</b> nas perguntas. A alíquota e o valor do ISSQN são calculados pelo portal.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b> em "Há retenção do ISSQN pelo Tomador ou pelo Intermediário?".</div>' },
+    { t: 'Tributação federal: PIS e COFINS', img: 'lp20', h: '<p>Na aba de tributação federal, preencha <b>01 - Operação Tributável com Alíquota Básica</b> em Situação Tributária do PIS/COFINS. Em <b>BC PIS/COFINS</b> informe o valor da nota fiscal. Alíquotas: <b>PIS 0,65%</b> e <b>COFINS 3%</b>.</p>' },
+    { t: 'Tipo de retenção de PIS/COFINS/CSLL', img: 'lp20b', h: '<p>Preencha de acordo com a situação: se o seu cliente <b>não</b> vai reter, selecione <b>0 - PIS/COFINS/CSLL Não Retidos</b>; se vai reter, escolha a opção correspondente (<b>3 - PIS/COFINS/CSLL Retidos</b> ou as opções parciais 4, 5 e 6).</p>' },
+    { t: 'IRRF e contribuições retidas', img: 'lp20c', h: '<p>Os campos <b>IRRF</b>, <b>Contribuições Sociais Retidas</b> e <b>Contribuição Previdenciária Retida</b> só devem ser informados <b>quando houver retenção</b> pelo cliente. Se não tiver retenção, deixe em branco.</p><div class="obs">Em caso de dúvida sobre a retenção, entre em contato com a Custom antes de emitir.</div>' },
+    Object.assign({}, P_CST, { h: '<p>Informe o IBS/CBS conforme a consulta do seu serviço: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados no campo 6. Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' }),
+    { t: 'Valor aproximado dos tributos', img: 'lp22', h: '<p>Marque <b>Configurar os valores percentuais correspondentes</b> e preencha os percentuais <b>Federal</b> e <b>Municipal</b>; o Estadual fica 0,00.</p><div class="obs"><b>Os percentuais da sua empresa: consulte a Custom.</b> Eles dependem da apuração do Lucro Presumido e da alíquota do ISS do seu serviço, por isso deixamos os campos em branco na tela.</div>' },
+    P_RESUMO, P_EMITIR, P_BAIXAR
+  ].concat(P_CANCEL);
+
+  const MANUAIS = { simples: MANUAL_SIMPLES, mei: MANUAL_MEI, normal: MANUAL_LP };
+
+  function renderManual() {
+    const el = $('#manual-passos');
+    if (!el) return;
+    el.innerHTML = MANUAIS[regime].map((p, i) => {
+      const img = p.img ? `img/${p.img}.png` : null;
+      const extra = p.img2 ? `<figure data-zoom="img/${p.img2}.png" title="Toque para ampliar"><img src="img/${p.img2}.png" alt="${esc(p.alt2 || '')}" loading="lazy"><figcaption><span>${esc(p.cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
+      return `<article class="passo" id="manual-${i + 1}">
+        <div class="txt"><h3><span class="num">${i + 1}</span>${esc(p.t)}${p.novo ? ' <span class="tag"><span class="ok">Campo novo</span></span>' : ''}</h3></div>
+        ${img ? `<figure data-zoom="${img}" title="Toque para ampliar"><img src="${img}" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>` : ''}
+        <div class="txt">${p.h}</div>${extra}
+      </article>`;
+    }).join('');
+  }
+
+  function aplicarRegime() {
+    document.querySelectorAll('[data-regime]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.regime === regime)));
+    const t = REGIME_TXT[regime];
+    const p1 = $('#passo1-regime');
+    if (p1) p1.innerHTML = `<b>${esc(t.nome)}:</b> ` + t.preencher;
+    if (atual) renderDetalhe(atual);
+    renderManual();
+  }
+  // aba do menu acesa conforme a seção visível
+  if ('IntersectionObserver' in window) {
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const vis = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => vis.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      let top = null, best = 0;
+      vis.forEach((r, id) => { if (r > best) { best = r; top = id; } });
+      links.forEach(a => a.classList.toggle('ativo', !!top && a.getAttribute('href') === '#' + top));
+    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  }
+  document.querySelectorAll('[data-regime]').forEach(b => b.addEventListener('click', () => {
+    regime = b.dataset.regime;
+    try { localStorage.setItem('regime', regime); } catch (e) {}
+    aplicarRegime();
+  }));
+
+  // ---------- busca ----------
+  let idx = [];
+  function montarIndice() {
+    idx = DATA.servicos.map(s => {
+      const nbsTxt = (s.nbs || []).map(n => DATA.nbs[n] || '').join(' ');
+      return { s, k: norm(s.c + ' ' + s.c.replace(/\./g, '') + ' ' + s.d + ' ' + (s.subDesc || '') + ' ' + (DATA.grupos[s.item] || '') + ' ' + nbsTxt) };
+    });
+  }
+  function buscar(q) {
+    q = norm(q).trim();
+    if (q.length < 2) return [];
+    const termos = q.split(/\s+/).filter(Boolean);
+    const isCod = /^[\d.]+$/.test(q);
+    const out = [];
+    for (const e of idx) {
+      let score = 0;
+      if (isCod) {
+        const c = e.s.c, cn = c.replace(/\./g, '');
+        if (c.startsWith(q) || cn.startsWith(q.replace(/\./g, ''))) score = 100;
+        else continue;
+      } else {
+        let ok = true;
+        for (const t of termos) {
+          if (!e.k.includes(t)) { ok = false; break; }
+          if (norm(e.s.d).includes(t)) score += 10; else score += 2;
+        }
+        if (!ok) continue;
+        if (norm(e.s.d).startsWith(termos[0])) score += 5;
+      }
+      out.push({ e, score });
+    }
+    out.sort((a, b) => b.score - a.score || a.e.s.c.localeCompare(b.e.s.c));
+    return out.slice(0, 30).map(o => o.e.s);
+  }
+  function renderResultados(lista, q) {
+    const r = $('#results');
+    if (!q || norm(q).trim().length < 2) { r.innerHTML = ''; return; }
+    if (!lista.length) { r.innerHTML = '<p class="hint">Nenhum serviço encontrado com esse termo. Tente outra palavra (ex.: "consultoria", "manutenção") ou o código de tributação nacional.</p>'; return; }
+    r.innerHTML = `<p class="hint">${lista.length} resultado${lista.length > 1 ? 's' : ''}. Clique no seu serviço:</p>` + lista.map(s => `
+      <button type="button" class="rs" data-cod="${esc(s.c)}"><span class="code">${esc(s.c)}</span><span>${esc(s.d)}</span><span class="grp">${esc(DATA.grupos[s.item] || '')}</span></button>`).join('');
+    r.querySelectorAll('.rs').forEach(b => b.addEventListener('click', () => abrir(b.dataset.cod, true)));
+  }
+  let timer = null;
+  $('#busca').addEventListener('input', e => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (DATA) renderResultados(buscar(e.target.value), e.target.value); }, 120);
+  });
+
+  // ---------- detalhe ----------
+  let atual = null;
+  function abrir(cod, scroll) {
+    const s = DATA.servicos.find(x => x.c === cod);
+    if (!s) return;
+    atual = s; nbsSel = null;
+    $('#results').innerHTML = '';
+    renderDetalhe(s);
+    const h = 's' + cod.replace(/\./g, '');
+    if (location.hash !== '#' + h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+    if (scroll) $('#detalhe').scrollIntoView({ block: 'start' });
+  }
+  function red(c) {
+    if (!c) return '';
+    if (c.rIBS === 100 && c.rCBS === 100) return 'Alíquota zero (redução de 100%)';
+    if (c.rIBS || c.rCBS) return c.rIBS === c.rCBS ? `Redução de ${c.rIBS}% nas alíquotas de IBS e CBS` : `Redução de ${c.rIBS}% no IBS e ${c.rCBS}% na CBS`;
+    return '';
+  }
+  function copyBtn(v) { return `<button type="button" class="copy" data-copy="${esc(v)}" aria-label="Copiar ${esc(v)}">Copiar</button>`; }
+
+  let nbsSel = null;
+  function renderDetalhe(s) {
+    const t = REGIME_TXT[regime];
+    const nbsList = s.nbs.length ? s.nbs : [...new Set(s.x.map(x => x.n).filter(Boolean))];
+    if (!nbsList.includes(nbsSel)) nbsSel = nbsList.length === 1 ? nbsList[0] : null;
+    const aguardando = nbsList.length > 1 && !nbsSel; // cliente ainda não escolheu o NBS: campos 5 e 6 ficam ocultos
+    const linhas = nbsSel ? s.x.filter(x => x.n === nbsSel) : [];
+    const ioList = [...new Set(linhas.map(x => x.o).filter(Boolean))];
+    // Serviço presencial sobre a pessoa: o atendimento online usa 100301 (LC 214, art. 11, § 4º). Mostra como item próprio.
+    const ioExtra = ioList.some(o => o.startsWith('0301')) && !ioList.includes('100301') ? '100301' : null;
+    if (ioExtra) ioList.push(ioExtra);
+    const ccList = [...new Set(linhas.map(x => x.c).filter(Boolean))];
+    const locais = o => [...new Set(linhas.filter(x => x.o === o && x.l).map(x => x.l))];
+    const ccGeral = ccList.filter(c => c.startsWith('000'));
+    const ccOutros = ccList.filter(c => !c.startsWith('000'));
+
+    const nbsHtml = nbsList.length ? nbsList.map(n => `<div class="opt${nbsList.length > 1 ? ' sel' : ''}${n === nbsSel ? ' on' : ''}" ${nbsList.length > 1 ? `role="radio" tabindex="0" aria-checked="${n === nbsSel}" data-nbs="${esc(n)}"` : ''}><span class="cod">${esc(n)}</span><span class="des">${esc(DATA.nbs[n] || 'Descrição não localizada na tabela NBS')}</span>${copyBtn(n)}</div>`).join('')
+      : '<div class="note warn">A tabela oficial não traz item NBS para este código. Fale com a Custom antes de emitir.</div>';
+    const nbsAjuda = nbsList.length > 1 ? `A tabela oficial admite ${nbsList.length} itens NBS para este serviço. Toque no que descreve melhor o que você fez nesta nota. O indicador da operação e o CST/cClassTrib dependem do item escolhido e só aparecem depois da escolha.` : 'Digite o código no campo "Item da NBS" e selecione na lista.';
+    const espera = '<div class="note">Escolha primeiro o item NBS no campo 4. O código deste campo muda conforme o item selecionado.</div>';
+
+    const ioHtml = ioList.length ? ioList.map(o => { const io = DATA.indop[o] || {}; const l = io.li && io.li !== '-' ? [io.li] : (io.l ? [io.l] : locais(o)); const dica = o === '100301' && ioList.some(x => x.startsWith('0301')) ? 'Atendimento feito ONLINE (vídeo, telefone, à distância), mesmo que só em parte. O IBS vai para o município do cliente.' : IO_DICA[o];
+      return `<div class="opt"><span class="cod">${esc(o)}</span><span class="des">${esc(io.t || 'Indicador de operação')}${dica ? `<span class="dica"><b>Quando usar:</b> ${esc(dica)}</span>` : ''}${l.length ? `<small>Local da operação no portal: ${esc(l.join(' · '))}</small>` : ''}</span>${copyBtn(o)}</div>`; }).join('')
+      : '<div class="note warn">A tabela oficial não traz indicador de operação para este código. Fale com a Custom antes de emitir.</div>';
+    const ioAjuda = ioList.length > 1 ? 'Há mais de um indicador possível para este serviço. A diferença é onde o serviço foi feito, porque isso define para qual município vai o IBS. Veja em cada opção quando usar e escolha a que descreve esta nota.' : 'Selecione este código na lista "Código indicador da operação".';
+
+    const ccHtml = c => { const d = DATA.cclass[c]; if (!d) return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des">Código não localizado na tabela vigente</span>${copyBtn(c)}</div>`;
+      const r = red(d);
+      return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des"><b>CST ${esc(d.cst)}</b> · ${esc(d.cstDesc)}<small>${esc(d.nome)}</small></span>${copyBtn(c)}<span class="tag">${r ? `<span class="ok">${esc(r)}</span>` : '<span>Alíquota padrão</span>'}<span>${esc(d.fund)}</span></span></div>`; };
+    let ccAjuda, ccBody;
+    if (!ccList.length) { ccAjuda = ''; ccBody = '<div class="note warn">A tabela oficial não traz classificação para este código. Fale com a Custom antes de emitir.</div>'; }
+    else if (ccList.length === 1) { const d = DATA.cclass[ccList[0]]; ccAjuda = `Selecione o CST <b>${esc(d ? d.cst : ccList[0].slice(0, 3))}</b> e depois o cClassTrib <b>${esc(ccList[0])}</b>.`; ccBody = ccHtml(ccList[0]); }
+    else {
+      ccAjuda = 'A tabela oficial admite mais de uma classificação para este serviço. Use a regra geral (tributação integral) salvo se a sua operação se enquadrar exatamente na hipótese com redução. Em dúvida, confirme com a Custom.';
+      ccBody = (ccGeral.length ? `<p class="eyebrow">Regra geral</p>${ccGeral.map(ccHtml).join('')}` : '') + (ccOutros.length ? `<p class="eyebrow" style="margin-top:.5rem">Somente se a operação se enquadrar</p>${ccOutros.map(ccHtml).join('')}` : '');
+    }
+
+    // Cliente no exterior (exportação de serviço): indicador "adquirente no exterior" (Anexo VIII, regra de operações com exterior) + CST 410 / 410004 (art. 8º LC 214)
+    const EXT_MAP = { '100301': '100302', '100101': '100102', '100501': '100502' };
+    const baseExt = ioList.find(o => EXT_MAP[o]) || '100301';
+    const ioExt = EXT_MAP[baseExt];
+    const ccExt = DATA.cclass['410004'];
+    const extHtml = aguardando ? '' : `
+          <div class="exterior">
+            <div class="campo-h"><span class="num">Atenção</span><h4>Cliente no exterior: exportação de serviço</h4></div>
+            <p>O que define a exportação não é só o endereço do cliente, e sim <b>onde o serviço produz efeito</b>:</p>
+            <p><b>1) Cliente no exterior e o serviço é usado lá fora</b> (o resultado é aproveitado fora do Brasil): é exportação, não há IBS nem CBS (art. 8º da LC 214/2025). Use os códigos abaixo nos campos 5 e 6.</p>
+            <p><b>2) Cliente no exterior, mas o serviço produz efeito no Brasil</b> (exemplo: empresa estrangeira contrata serviço sobre imóvel, obra, evento, pessoa ou negócio localizado aqui): <b>não é exportação e não tem isenção</b>. Emita a nota como se fosse para cliente do Brasil, com os códigos normais mostrados acima.</p>
+            <span class="lbl">Campo 5 · Código indicador da operação</span>
+            <div class="opt"><span class="cod">${esc(ioExt)}</span><span class="des">${esc((DATA.indop[ioExt] || {}).t || 'Operação com adquirente no exterior')}<span class="dica"><b>Quando usar:</b> cliente (adquirente) residente ou domiciliado no exterior.</span></span>${copyBtn(ioExt)}</div>
+            <span class="lbl">Campo 6 · CST e cClassTrib</span>
+            <div class="opt"><span class="cod">410004</span><span class="des"><b>CST 410</b> · ${esc(ccExt ? ccExt.cstDesc : 'Imunidade e não incidência')}<small>${esc(ccExt ? ccExt.nome : 'Exportações de bens e serviços')}</small></span>${copyBtn('410004')}<span class="tag"><span class="ok">Sem IBS e sem CBS</span><span>art. 8º LC 214/2025</span></span></div>
+            <p>Os códigos acima valem <b>somente</b> para o caso 1. No caso 2 (efeito no Brasil), siga os códigos normais do serviço. Em dúvida sobre onde o serviço produz efeito, confirme com a Custom antes de emitir.</p>
+          </div>`;
+    $('#detalhe').innerHTML = `
+      <div class="card">
+        <div class="card-head">
+          <span class="code">${esc(s.c)}</span>
+          <h3>${esc(s.d)}</h3>
+          <span class="sub">${esc(DATA.grupos[s.item] || '')}${s.subDesc && s.subDesc !== s.d ? ' · ' + esc(s.subDesc) : ''}</span>
+        </div>
+        <div class="card-body">
+          <div class="note"><b>${esc(t.nome)}:</b> campos obrigatórios para este serviço a partir de <b>${esc(dataObrig(s))}</b>. ${t.alerta}</div>
+          <div class="campo"><div class="campo-h"><span class="num">Campo 1</span><h4>Preencher as informações IBS/CBS?</h4></div>
+            <div class="resp-fixa"><span class="sim">Sim</span><p>${t.preencher}</p></div></div>
+          <div class="campo"><div class="campo-h"><span class="num">Campo 2</span><h4>A operação se trata de uma compra governamental?</h4></div>
+            <div class="resp-fixa"><span class="nao">Não</span><p>Marque <b>Sim</b> somente se o tomador for órgão público (União, Estado, Município, autarquia ou fundação).</p></div></div>
+          <div class="campo"><div class="campo-h"><span class="num">Campo 3</span><h4>O destinatário é o próprio adquirente?</h4></div>
+            <div class="resp-fixa"><span class="sim">Sim</span><p>Quem contrata e paga é quem recebe o serviço. Marque <b>Não</b> só quando outra pessoa recebe o serviço no lugar de quem contratou.</p></div></div>
+          <div class="campo"><div class="campo-h"><span class="num">Campo 4</span><h4>Item da NBS</h4></div><p class="ajuda">${nbsAjuda}</p><div class="resp">${nbsHtml}</div></div>
+          <div class="campo"><div class="campo-h"><span class="num">Campo 5</span><h4>Código indicador da operação</h4></div>${aguardando ? espera : `<p class="ajuda">${ioAjuda}</p><div class="resp">${ioHtml}</div>`}</div>
+          <div class="campo"><div class="campo-h"><span class="num">Campo 6</span><h4>IBS/CBS: situação e classificação tributária</h4></div>${aguardando ? espera : `<p class="ajuda">${ccAjuda}</p><div class="resp">${ccBody}</div>`}</div>
+          ${extHtml}
+        </div>
+      </div>`;
+    $('#detalhe').querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); copiar(b.dataset.copy); }));
+    $('#detalhe').querySelectorAll('[data-nbs]').forEach(el => {
+      const sel = () => { nbsSel = el.dataset.nbs; const y = window.scrollY; renderDetalhe(s); window.scrollTo(0, y); };
+      el.addEventListener('click', sel);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(); } });
+    });
+  }
+
+  function copiar(v) {
+    const done = () => toast('Copiado: ' + v);
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Selecione e copie manualmente'); } ta.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+  }
+  let toastT = null;
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
+
+  function abrirDoHash() {
+    const m = /^#s(\d{6})$/.exec(location.hash);
+    if (m && DATA) { const cod = m[1].replace(/(\d{2})(\d{2})(\d{2})/, '$1.$2.$3'); const s = DATA.servicos.find(x => x.c === cod); if (s) { $('#busca').value = s.d; abrir(cod, true); } }
+  }
+  window.addEventListener('hashchange', abrirDoHash);
+
+  renderEstatico();
+  fetch('data.json').then(r => r.json()).then(d => {
+    DATA = d; montarIndice();
+    const v = d.versoes || {};
+    $('#meta-versao').textContent = 'Tabelas oficiais: CST e cClassTrib (Portal DF-e, out/2026) · NBS 2.0 (Anexo B NFS-e, jan/2026) · Correlação LC 116 × NBS × cClassTrib (Anexo VIII NFS-e v1.02, out/2026).';
+    abrirDoHash();
+  }).catch(() => { $('#results').innerHTML = '<p class="hint">Não foi possível carregar a tabela de serviços. Recarregue a página.</p>'; });
+})();
+</script>
+
+</body>
+</html>
