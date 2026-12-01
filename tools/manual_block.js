@@ -190,20 +190,20 @@
     { t: 'Tomador do serviço', tela: 'tomador', h: '<p>Com os dados do seu cliente em mãos, informe se ele está ou não no Brasil e o CNPJ ou CPF; ao clicar na lupa, alguns dados são puxados automaticamente. Complete com telefone, e-mail e endereço.</p>' + OBS_EXTERIOR },
     { t: 'Destinatário do serviço', tela: 'destinatario', h: '<p>Logo em seguida, marque <b>Sim</b> para o destinatário do serviço. Veja o <a href="#campo-3">campo 3</a>.</p>' },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
-    { t: 'Local da prestação e código de tributação nacional', tela: 'localCtnMedicina', h: '<p>Selecione o local da prestação de serviços (país e cidade). Em seguida, comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>: ao digitar o CNAE ou a atividade, o sistema mostra o código que você deverá selecionar (no exemplo, Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Local da prestação e código de tributação nacional', tela: 'localCtnMedicina', h: '<p>Selecione o local da prestação de serviços (país e cidade). Em seguida, comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>: ao digitar o CNAE ou a atividade, o sistema mostra o código que você deverá selecionar (no exemplo, Psicologia). Em seguida selecione o <b>Código Complementar Municipal</b> correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
     { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
     { t: 'Item da NBS', tela: 'nbsMedicina', h: '<p>Preencha o NBS conforme a atividade: digite parte do nome e escolha na lista (no exemplo, psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
     P_INDOP,
     { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço</b> os detalhes da prestação de serviços realizada.</p>' },
     { t: 'Informações complementares', tela: 'infoCompl', h: H_INFOCOMPL },
     { t: 'Valores do serviço', tela: 'valores', h: H_VALORES },
-    { t: 'Tributação municipal (ISSQN)', tela: 'municipal', h: '<p>Os dados desta tela <b>não devem ser alterados</b>: "Operação tributável", "Nenhum" no regime especial e <b>Não</b> nas perguntas. A alíquota e o valor do ISSQN são calculados pelo portal.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b> em "Há retenção do ISSQN pelo Tomador ou pelo Intermediário?".</div>' },
-    { t: 'Tributação federal: PIS e COFINS', tela: 'federalLp', h: '<p>Na aba de tributação federal, preencha <b>01 - Operação Tributável com Alíquota Básica</b> em Situação Tributária do PIS/COFINS. Em <b>BC PIS/COFINS</b> informe o valor da nota fiscal. Alíquotas: <b>PIS 0,65%</b> e <b>COFINS 3%</b>.</p>' },
+    { t: 'Tributação municipal (ISSQN)', tela: 'municipalLp', h: '<p>Mantenha "Operação tributável" e "Nenhum" no regime especial e marque <b>Não</b> nas três perguntas (exigibilidade suspensa, retenção e benefício municipal). A alíquota e o valor do ISSQN são calculados pelo portal a partir do valor da nota.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b> em "Há retenção do ISSQN pelo Tomador ou pelo Intermediário?".</div>' },
+    { t: 'Tributação federal: PIS e COFINS', tela: 'federalLp', h: '<p>Na aba de tributação federal, preencha <b>01 - Operação Tributável com Alíquota Básica</b> em Situação Tributária do PIS/COFINS. Em <b>BC PIS/COFINS</b> informe o valor da nota fiscal. Alíquotas: <b>PIS 0,65%</b> e <b>COFINS 3%</b>. Os valores de débito são calculados pelo portal.</p>' },
     { t: 'Tipo de retenção de PIS/COFINS/CSLL', tela: 'retencaoLp', h: '<p>Preencha de acordo com a situação: se o seu cliente <b>não</b> vai reter, selecione <b>0 - PIS/COFINS/CSLL Não Retidos</b>; se vai reter, escolha a opção correspondente (<b>3 - PIS/COFINS/CSLL Retidos</b> ou as opções parciais 4, 5 e 6).</p>' },
     { t: 'IRRF e contribuições retidas', tela: 'retidosLp', h: '<p>Os campos <b>IRRF</b>, <b>Contribuições Sociais Retidas</b> e <b>Contribuição Previdenciária Retida</b> só devem ser informados <b>quando houver retenção</b> pelo cliente. Se não tiver retenção, deixe em branco.</p><div class="obs">Em caso de dúvida sobre a retenção, entre em contato com a Custom antes de emitir.</div>' },
     Object.assign({}, P_CST, { h: '<p>Informe o IBS/CBS conforme a consulta do seu serviço: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados no campo 6. Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' }),
-    { t: 'Valor aproximado dos tributos', tela: 'aproxLp', h: '<p>Marque <b>Configurar os valores percentuais correspondentes</b> e preencha os percentuais <b>Federal</b> e <b>Municipal</b>; o Estadual fica 0,00.</p><div class="obs"><b>Os percentuais da sua empresa: consulte a Custom.</b> Eles dependem da apuração do Lucro Presumido e da alíquota do ISS do seu serviço, por isso deixamos os campos em branco na tela.</div>' },
-    P_RESUMO, P_EMITIR, P_BAIXAR
+    { t: 'Valor aproximado dos tributos', tela: 'aproxLp', h: '<p>Marque <b>Configurar os valores percentuais correspondentes</b> e preencha os percentuais <b>Federal</b>, <b>Estadual</b> (0,00) e <b>Municipal</b>.</p><div class="obs"><b>Os percentuais da sua empresa: consulte a Custom.</b> Eles dependem da apuração do Lucro Presumido e da alíquota do ISS do seu serviço, por isso deixamos os campos em branco na tela.</div>' },
+    P_RESUMO, Object.assign({}, P_EMITIR, { tela: 'resumoLp' }), P_BAIXAR
   ].concat(P_CANCEL);
 
   const MANUAIS = { simples: MANUAL_SIMPLES, mei: MANUAL_MEI, normal: MANUAL_LP };
@@ -211,15 +211,17 @@
   // Capturas reais do Emissor Nacional (site/img/p_*.png) que substituem as reproduções em HTML.
   // Valor: imagem principal ou [principal, segunda imagem, legenda da segunda]. Telas sem captura continuam reproduzidas.
   const TELA_IMG = {
-    home: 'p_home', ibs: 'p_ibs', data: 'p_data', emitenteSimples: 'p_emitente', emitenteMei: 'p_emitente', emitenteLp: 'p_emitente',
+    home: 'p_home', ibs: 'p_ibs', data: 'p_data', emitenteSimples: 'p_emitente', emitenteMei: 'p_emitente', emitenteLp: 'p_emitente_lp',
     regime: 'p_regime', compras: 'p_compras', tomador: 'p_tomador', destinatario: 'p_destinatario', intermediario: 'p_intermediario',
     local: 'p_local', ctnOdonto: ['p_ctn_busca', 'p_ctn', 'Código selecionado'],
-    localCtnMedicina: ['p_local', 'p_ctn_busca', 'Digite a atividade e escolha o código'], localCtnMei: ['p_local', 'p_ctn_busca', 'Digite a atividade e escolha o código'],
+    localCtnMedicina: ['p_local', 'p_ctn_compl', 'Código de tributação nacional e código complementar municipal selecionados'], localCtnMei: ['p_local', 'p_ctn_busca', 'Digite a atividade e escolha o código'],
     exportacao: 'p_exportacao', nbs: ['p_nbs_busca', 'p_nbs', 'Item da NBS selecionado'], nbsMedicina: ['p_nbs_busca', 'p_nbs', 'Item da NBS selecionado'], nbsEducacao: ['p_nbs_busca', 'p_nbs', 'Item da NBS selecionado'],
     indop: ['p_indop_lista', 'p_indop', 'Indicador selecionado'], descricao: 'p_descricao', descricaoMei: 'p_descricao', infoCompl: 'p_infocompl', valores: 'p_valores',
-    municipal: 'p_municipal', municipalMei: 'p_municipal', federalSimples: 'p_federal', retencaoLp: 'p_retencao_lista',
-    cst: ['p_ibscbs', 'p_cst_lista', 'A lista de CST abre ao clicar no campo'], aproxSimples: 'p_aprox_simples', aproxLp: 'p_aprox_lp',
+    municipal: 'p_municipal', municipalMei: 'p_municipal', municipalLp: 'p_municipal_lp', federalSimples: 'p_federal',
+    federalLp: 'p_federal_lp_a', retencaoLp: ['p_retencao_lista', 'p_retidos_lp', 'Tipo de retenção selecionado'], retidosLp: 'p_retidos_lp',
+    cst: ['p_ibscbs', 'p_cst_lista', 'A lista de CST abre ao clicar no campo'], aproxSimples: 'p_aprox_simples', aproxLp: 'p_aprox_lp2',
     resumo: ['p_resumo', 'p_emitir', 'Final do resumo, com o cálculo de IBS/CBS e o botão Emitir NFS-e'],
+    resumoLp: ['p_resumo', 'p_emitir_lp', 'Final do resumo, com o cálculo de IBS/CBS e o botão Emitir NFS-e'],
     menuNotas: 'p_menu_notas', lista: 'p_lista', cancelarMenu: 'p_cancelar_menu', cancelModal: 'p_cancel_modal'
   };
   function renderManual() {
