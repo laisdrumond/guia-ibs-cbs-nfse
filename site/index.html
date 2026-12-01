@@ -942,10 +942,12 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
 
     // Cliente no exterior (exportação de serviço): indicador "adquirente no exterior" (Anexo VIII, regra de operações com exterior) + CST 410 / 410004 (art. 8º LC 214)
     const EXT_MAP = { '100301': '100302', '100101': '100102', '100501': '100502' };
-    const baseExt = ioList.find(o => EXT_MAP[o]) || '100301';
+    // Sem NBS escolhido, procura o indicador em todas as linhas do serviço para o bloco vermelho aparecer sempre
+    const ioBase = aguardando ? [...new Set(s.x.map(x => x.o).filter(Boolean))] : ioList;
+    const baseExt = ioBase.find(o => EXT_MAP[o]) || '100301';
     const ioExt = EXT_MAP[baseExt];
     const ccExt = DATA.cclass['410004'];
-    const extHtml = aguardando ? '' : `
+    const extHtml = `
           <div class="exterior">
             <div class="campo-h"><span class="num">Atenção</span><h4>Cliente no exterior: exportação de serviço</h4></div>
             <p>O que define a exportação não é só o endereço do cliente, e sim <b>onde o serviço produz efeito</b>:</p>
