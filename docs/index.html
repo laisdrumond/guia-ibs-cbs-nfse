@@ -712,7 +712,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     { t: 'Destinatário do serviço', tela: 'destinatario', h: '<p>Marque <b>Sim</b>: quem contrata e paga é quem recebe o serviço. Marque <b>Não</b> só quando outra pessoa recebe o serviço no lugar de quem contratou. Veja o <a href="#campo-3">campo 3</a>.</p>' },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
     { t: 'Local da prestação', tela: 'local', h: '<p>Selecione o país e o município de onde o serviço está sendo prestado.</p>' },
-    { t: 'Código de tributação nacional', tela: 'ctnOdonto', h: '<p>Comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>. Ao digitar o CNAE ou a descrição, o sistema mostra o código a selecionar (no exemplo, Odontologia). Depois selecione o <b>código complementar municipal</b> correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Código de tributação nacional', tela: 'ctnOdonto', h: '<p>Comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>. Ao digitar o CNAE ou a descrição, o sistema mostra o código a selecionar (no exemplo, Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
     { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: H_EXPORT },
     { t: 'Item da NBS', tela: 'nbs', h: '<p>Selecione o código NBS conforme a atividade prestada. Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
     P_INDOP,
@@ -732,15 +732,15 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     { t: 'Abra a emissão', tela: 'home', h: '<p>No <b>Acesso Rápido</b>, clique no ícone <b>Nova NFS-e</b>, destacado na tela.</p>' },
     Object.assign({}, P_IBS, { h: '<p>Marque <b>Sim</b>. Para o MEI o preenchimento é opcional em 2026 e obrigatório a partir de 01/01/2027; a Custom orienta preencher desde já. Os campos novos que aparecem a seguir estão explicados na seção <a href="#campos">Campos novos</a>.</p>' }),
     { t: 'Data de competência', tela: 'data', h: '<p>Insira a data da prestação do serviço.</p>' },
-    { t: 'Emitente da NFS-e', tela: 'emitenteMei', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os dados do seu MEI estão corretos. Em "Opção no Simples Nacional" deve aparecer <b>Optante - Microempreendedor Individual (MEI)</b>.</p>' },
+    { t: 'Emitente da NFS-e', tela: 'emitenteMei', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os dados do seu MEI estão corretos. Em "Opção no Simples Nacional", na sua tela aparece <b>Optante - Microempreendedor Individual (MEI)</b>.</p>' },
     { t: 'Compras governamentais', tela: 'compras', novo: true, h: '<p>Marque <b>Não</b>. Só marque <b>Sim</b> quando o tomador da nota for órgão público (União, Estado, Distrito Federal, Município, autarquia ou fundação). Veja o <a href="#campo-2">campo 2</a>.</p>' },
     { t: 'Tomador do serviço', tela: 'tomador', h: '<p>Com os dados do seu cliente em mãos, informe se ele está ou não no Brasil e insira o CNPJ ou CPF; ao clicar na lupa, alguns dados são puxados de forma automática. Marque a caixinha <b>Informar endereço</b> e complete os demais dados.</p>' + OBS_EXTERIOR },
     { t: 'Destinatário do serviço', tela: 'destinatario', novo: true, h: '<p>Marque <b>Sim</b>: quem contrata e paga é quem recebe o serviço. Veja o <a href="#campo-3">campo 3</a>.</p>' },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
-    { t: 'Local da prestação e código de tributação nacional', tela: 'localCtnMei', h: '<p>Selecione o local da prestação de serviços. No campo <b>Código de Tributação Nacional</b>, digite o CNAE ou a atividade: o próprio sistema mostra o código que você deverá selecionar (no exemplo, 08.02.01 - Instrução e treinamento).</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Local da prestação e código de tributação nacional', tela: 'localCtnMei', h: '<p>Selecione o local da prestação de serviços. No campo <b>Código de Tributação Nacional</b>, digite o CNAE ou a atividade: o próprio sistema mostra o código que você deverá selecionar (no exemplo, Psicologia).</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
     { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: H_EXPORT },
     { t: 'Descrição do serviço', tela: 'descricaoMei', h: '<p>Descreva no campo <b>Descrição do Serviço</b> os detalhes da prestação de serviços realizada: o serviço prestado, dados de contrato e demais dados que julgar necessários.</p>' },
-    { t: 'Item da NBS', tela: 'nbsEducacao', h: '<p>No campo <b>Item da NBS correspondente ao serviço prestado</b>, digite o código NBS da sua atividade (no exemplo, 122051900 - Outros serviços de educação). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
+    { t: 'Item da NBS', tela: 'nbsEducacao', h: '<p>No campo <b>Item da NBS correspondente ao serviço prestado</b>, digite o código ou o nome da sua atividade (no exemplo, psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
     P_INDOP,
     { t: 'Informações complementares', tela: 'infoCompl', h: H_INFOCOMPL },
     { t: 'Valores do serviço', tela: 'valores', h: H_VALORES },
@@ -759,14 +759,14 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     { t: 'Abra a emissão', tela: 'home', h: '<p>Clique em <b>Entrar</b>, vá ao menu <b>Acesso Rápido</b> e clique no ícone <b>Nova NFS-e</b>, destacado na tela.</p>' },
     Object.assign({}, P_IBS, { h: '<p>Clique em <b>Sim</b> para a opção de preencher as informações com IBS/CBS. Para o Lucro Presumido os campos são obrigatórios na NFS-e desde 01/10/2026. Os campos novos que aparecem a seguir estão explicados na seção <a href="#campos">Campos novos</a>.</p>' }),
     { t: 'Data de competência', tela: 'data', h: '<p>Informe a data da prestação do serviço.</p>' },
-    { t: 'Emitente da NFS-e', tela: 'emitenteLp', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os dados do seu cadastro estão corretos.</p>' },
+    { t: 'Emitente da NFS-e', tela: 'emitenteLp', h: '<p>Você está emitindo como <b>prestador</b> de serviços: selecione <b>Prestador</b> e confira se os dados do seu cadastro estão corretos. Para empresas fora do Simples Nacional, os campos "Opção no Simples Nacional" e "Regime de Apuração" não se aplicam.</p>' },
     { t: 'Compras governamentais', tela: 'compras', h: '<p>Informe <b>Não</b>. Só marque <b>Sim</b> quando o tomador da nota for órgão público (União, Estado, Distrito Federal, Município, autarquia ou fundação). Veja o <a href="#campo-2">campo 2</a>.</p>' },
     { t: 'Tomador do serviço', tela: 'tomador', h: '<p>Com os dados do seu cliente em mãos, informe se ele está ou não no Brasil e o CNPJ ou CPF; ao clicar na lupa, alguns dados são puxados automaticamente. Complete com telefone, e-mail e endereço.</p>' + OBS_EXTERIOR },
     { t: 'Destinatário do serviço', tela: 'destinatario', h: '<p>Logo em seguida, marque <b>Sim</b> para o destinatário do serviço. Veja o <a href="#campo-3">campo 3</a>.</p>' },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: '<p>Selecione <b>Intermediário não informado</b> e clique em <b>Avançar</b>.</p>' },
-    { t: 'Local da prestação e código de tributação nacional', tela: 'localCtnMedicina', h: '<p>Selecione o local da prestação de serviços (país e cidade). Em seguida, comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>: ao digitar o CNAE, o sistema mostra o código que você deverá selecionar (no exemplo, Medicina). Depois selecione o <b>código complementar municipal</b>.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
+    { t: 'Local da prestação e código de tributação nacional', tela: 'localCtnMedicina', h: '<p>Selecione o local da prestação de serviços (país e cidade). Em seguida, comece a escrever a atividade da empresa e o serviço prestado no campo <b>Código de Tributação Nacional</b>: ao digitar o CNAE ou a atividade, o sistema mostra o código que você deverá selecionar (no exemplo, Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' },
     { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
-    { t: 'Item da NBS', tela: 'nbsMedicina', h: '<p>Preencha o NBS conforme a atividade (no exemplo, 123012200 - Serviços médicos especializados). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
+    { t: 'Item da NBS', tela: 'nbsMedicina', h: '<p>Preencha o NBS conforme a atividade: digite parte do nome e escolha na lista (no exemplo, psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' },
     P_INDOP,
     { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço</b> os detalhes da prestação de serviços realizada.</p>' },
     { t: 'Informações complementares', tela: 'infoCompl', h: H_INFOCOMPL },
@@ -782,14 +782,32 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
 
   const MANUAIS = { simples: MANUAL_SIMPLES, mei: MANUAL_MEI, normal: MANUAL_LP };
 
+  // Capturas reais do Emissor Nacional (site/img/p_*.png) que substituem as reproduções em HTML.
+  // Valor: imagem principal ou [principal, segunda imagem, legenda da segunda]. Telas sem captura continuam reproduzidas.
+  const TELA_IMG = {
+    home: 'p_home', ibs: 'p_ibs', data: 'p_data', emitenteSimples: 'p_emitente', emitenteMei: 'p_emitente', emitenteLp: 'p_emitente',
+    regime: 'p_regime', compras: 'p_compras', tomador: 'p_tomador', destinatario: 'p_destinatario', intermediario: 'p_intermediario',
+    local: 'p_local', ctnOdonto: ['p_ctn_busca', 'p_ctn', 'Código selecionado'],
+    localCtnMedicina: ['p_local', 'p_ctn_busca', 'Digite a atividade e escolha o código'], localCtnMei: ['p_local', 'p_ctn_busca', 'Digite a atividade e escolha o código'],
+    exportacao: 'p_exportacao', nbs: ['p_nbs_busca', 'p_nbs', 'Item da NBS selecionado'], nbsMedicina: ['p_nbs_busca', 'p_nbs', 'Item da NBS selecionado'], nbsEducacao: ['p_nbs_busca', 'p_nbs', 'Item da NBS selecionado'],
+    indop: ['p_indop_lista', 'p_indop', 'Indicador selecionado'], descricao: 'p_descricao', descricaoMei: 'p_descricao', infoCompl: 'p_infocompl', valores: 'p_valores',
+    municipal: 'p_municipal', municipalMei: 'p_municipal', federalSimples: 'p_federal', retencaoLp: 'p_retencao_lista',
+    cst: ['p_ibscbs', 'p_cst_lista', 'A lista de CST abre ao clicar no campo'], aproxSimples: 'p_aprox_simples', aproxLp: 'p_aprox_lp',
+    resumo: ['p_resumo', 'p_emitir', 'Final do resumo, com o cálculo de IBS/CBS e o botão Emitir NFS-e'],
+    menuNotas: 'p_menu_notas', lista: 'p_lista', cancelarMenu: 'p_cancelar_menu', cancelModal: 'p_cancel_modal'
+  };
   function renderManual() {
     const el = $('#manual-passos');
     if (!el) return;
     el.innerHTML = MANUAIS[regime].map((p, i) => {
       let fig = '';
-      if (p.tela) fig = `<figure class="tela-fig"><div class="tela" role="img" aria-label="${esc('Reprodução da tela do passo ' + (i + 1) + ': ' + p.t)}">${tela(p.tela, p.op)}</div><figcaption><span>Reprodução da tela do Emissor Nacional de NFS-e</span><b>O destaque roxo mostra onde agir</b></figcaption></figure>`;
-      else if (p.img) fig = `<figure data-zoom="img/${p.img}.png" title="Toque para ampliar"><img src="img/${p.img}.png" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>`;
-      const extra = p.img2 ? `<figure data-zoom="img/${p.img2}.png" title="Toque para ampliar"><img src="img/${p.img2}.png" alt="${esc(p.alt2 || '')}" loading="lazy"><figcaption><span>${esc(p.cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
+      const real = p.tela && TELA_IMG[p.tela];
+      const img = real ? (Array.isArray(real) ? real[0] : real) : p.img;
+      const img2 = real && Array.isArray(real) ? real[1] : p.img2;
+      const cap2 = real && Array.isArray(real) ? real[2] : p.cap2;
+      if (img) fig = `<figure data-zoom="img/${img}.png" title="Toque para ampliar"><img src="img/${img}.png" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>`;
+      else if (p.tela) fig = `<figure class="tela-fig"><div class="tela" role="img" aria-label="${esc('Reprodução da tela do passo ' + (i + 1) + ': ' + p.t)}">${tela(p.tela, p.op)}</div><figcaption><span>Reprodução da tela do Emissor Nacional de NFS-e</span><b>O destaque roxo mostra onde agir</b></figcaption></figure>`;
+      const extra = img2 ? `<figure data-zoom="img/${img2}.png" title="Toque para ampliar"><img src="img/${img2}.png" alt="${esc(p.alt2 || cap2 || '')}" loading="lazy"><figcaption><span>${esc(cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
       return `<article class="passo" id="manual-${i + 1}">
         <div class="txt"><h3><span class="num">${i + 1}</span>${esc(p.t)}${p.novo ? ' <span class="tag"><span class="ok">Campo novo</span></span>' : ''}</h3></div>
         ${fig}
