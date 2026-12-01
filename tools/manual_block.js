@@ -211,7 +211,7 @@
   // Capturas reais do Emissor Nacional (site/img/p_*.png) que substituem as reproduções em HTML.
   // Valor: imagem principal ou [principal, segunda imagem, legenda da segunda]. Telas sem captura continuam reproduzidas.
   const TELA_IMG = {
-    home: 'p_home', ibs: 'p_ibs', data: 'p_data', emitenteSimples: 'p_emitente', emitenteMei: 'p_emitente', emitenteLp: 'p_emitente_lp',
+    login: 'p_login', home: 'p_home', ibs: 'p_ibs', data: 'p_data', emitenteSimples: 'p_emitente', emitenteMei: 'p_emitente', emitenteLp: 'p_emitente_lp',
     regime: 'p_regime', compras: 'p_compras', tomador: 'p_tomador', destinatario: 'p_destinatario', intermediario: 'p_intermediario',
     local: 'p_local', ctnOdonto: ['p_ctn_busca', 'p_ctn', 'Código selecionado'],
     localCtnMedicina: ['p_local', 'p_ctn_compl', 'Código de tributação nacional e código complementar municipal selecionados'], localCtnMei: ['p_local', 'p_ctn_busca', 'Digite a atividade e escolha o código'],
