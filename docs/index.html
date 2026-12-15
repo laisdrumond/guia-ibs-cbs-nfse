@@ -175,6 +175,28 @@ section + section { border-top: 1px solid var(--line); }
 .manual .passo { gap: .75rem; padding-bottom: 1.75rem; }
 .manual .passo h3 { font-size: 1.2rem; }
 .manual .passo figure { max-width: 820px; border-width: 1px; border-color: var(--line); }
+/* escolha do serviço no início do manual */
+.escolha { display: grid; gap: .6rem; margin-bottom: 1.75rem; padding: 1rem 1.1rem 1.2rem; border: 2px solid var(--sec); border-radius: 12px; background: var(--bg); }
+.escolha > .lbl { font-weight: 600; color: var(--fg); }
+.escolha .results { margin-top: .25rem; }
+.escolha .card-serv { display: grid; gap: .6rem; margin-top: .5rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.escolha .card-serv .cab { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; }
+.escolha .card-serv .code { font-family: var(--f-titulo); font-weight: 700; font-size: 1.35rem; color: var(--sec); font-variant-numeric: tabular-nums; }
+.escolha .card-serv .trocar { margin-left: auto; font: inherit; font-size: .9rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; color: var(--fg-2); }
+.escolha .card-serv .trocar:hover { border-color: var(--sec); color: var(--sec); }
+.escolha .card-serv .ajuda { color: var(--fg-2); font-size: .98rem; }
+.escolha .resp { display: grid; gap: .4rem; }
+/* passos com campos novos: mesma cor da seção Campos novos */
+.manual .passo.novo { border: 2px solid var(--c-campos); border-radius: 12px; padding: 1rem 1.1rem 1.4rem; background: var(--c-campos-soft); }
+.manual .passo.novo .num { background: var(--c-campos); color: #fff; }
+.manual .passo.novo h3 .tag .ok { background: var(--c-campos); color: #fff; }
+.manual .passo.novo .obs { border-color: var(--c-campos); }
+.manual .sug { border: 1px solid var(--c-campos); border-left-width: 5px; background: var(--bg); border-radius: 10px; padding: .75rem .9rem; display: grid; gap: .5rem; }
+.manual .sug .lbl { font-family: var(--f-titulo); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; font-weight: 700; color: var(--c-campos); }
+.manual .sug .lbl small { text-transform: none; letter-spacing: 0; font-family: var(--f-texto, inherit); font-weight: 400; color: var(--fg-2); margin-left: .4rem; }
+.manual .sug .vazio, .manual .sug .ajuda { color: var(--fg-2); font-size: .98rem; }
+.manual .sug .resp { display: grid; gap: .4rem; }
+.manual .sug .eyebrow { margin-top: .25rem; }
 /* reprodução das telas do Emissor Nacional (HTML, sem imagem) */
 .tela-fig { cursor: default !important; }
 .tela { font-family: Roboto, "Segoe UI", Arial, sans-serif; font-size: 13px; line-height: 1.35; color: #333; background: #f7f7f7; padding: 12px 16px 14px; color-scheme: light; }
@@ -320,7 +342,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     <div>
       <p class="eyebrow" style="color:#CFC2E6">Reforma Tributária · Emissor Nacional de NFS-e</p>
       <h1>O que muda na sua nota fiscal de serviço</h1>
-      <p class="lead">O Portal Nacional da NFS-e ganhou campos novos de IBS e CBS. Aqui você consulta o seu serviço e vê exatamente o que marcar em cada campo, com a tela do portal ao lado.</p>
+      <p class="lead">O Portal Nacional da NFS-e ganhou campos novos de IBS e CBS. Aqui você escolhe o seu serviço e segue o manual de emissão com os códigos certos em cada tela do portal.</p>
       <p class="meta" id="meta-versao">Tabelas oficiais da Receita Federal e do Sistema Nacional NFS-e.</p>
     </div>
   </div>
@@ -328,20 +350,49 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
 
 <nav class="nav" aria-label="Seções">
   <div class="wrap">
-    <a href="#consulta">Consultar meu serviço</a>
-    <a href="#campos">Campos novos</a>
     <a href="#manual">Manual de notas</a>
+    <a href="#consulta">Consultar meu serviço</a>
     <a href="#prazos">Prazos</a>
     <a href="#duvidas">Dúvidas</a>
+    <a href="#campos">Campos novos</a>
   </div>
 </nav>
+
+<section id="manual">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Passo a passo completo</p>
+      <h2>Manual de emissão de notas fiscais</h2>
+      <p>Do login ao cancelamento, no Emissor Nacional (nfse.gov.br). Escolha o regime da sua empresa e o seu serviço: o manual mostra, em cada tela, o que preencher, e os passos com campos novos ficam destacados em verde com os códigos do seu serviço.</p>
+    </div>
+    <div class="regime" role="group" aria-label="Regime tributário da empresa (manual)">
+      <span class="lbl">Minha empresa é:</span>
+      <button class="chip" type="button" data-regime="simples" aria-pressed="true">Simples Nacional</button>
+      <button class="chip" type="button" data-regime="mei" aria-pressed="false">MEI</button>
+      <button class="chip" type="button" data-regime="normal" aria-pressed="false">Lucro Presumido</button>
+    </div>
+    <div class="escolha" id="escolha-servico">
+      <p class="lbl">Qual é o seu serviço? Digite o nome ou o código de tributação nacional que já usa na nota:</p>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="busca-manual" placeholder="Ex.: psicologia, contabilidade, desenvolvimento de software, 17.19.01" autocomplete="off" aria-label="Buscar o seu serviço">
+      </div>
+      <div class="sugest" id="sugest-manual">
+        <span class="lbl">Serviços mais procurados:</span>
+      </div>
+      <div class="results" id="results-manual" aria-live="polite"></div>
+      <div id="servico-manual"></div>
+    </div>
+    <div class="passos manual" id="manual-passos"></div>
+  </div>
+</section>
 
 <section id="consulta">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Passo 1</p>
+      <p class="eyebrow">Consulta detalhada</p>
       <h2>Consulte o seu serviço</h2>
-      <p>Digite o nome do serviço que você presta ou o código de tributação nacional que já usa na nota (por exemplo, 17.19.01). Depois escolha o resultado para ver os códigos.</p>
+      <p>Todos os códigos do seu serviço num só lugar, incluindo o caso de cliente no exterior. Digite o nome do serviço ou o código de tributação nacional (por exemplo, 17.19.01) e escolha o resultado.</p>
     </div>
 
     <div class="regime" role="group" aria-label="Regime tributário da empresa">
@@ -363,33 +414,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   </div>
 </section>
 
-<section id="campos">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Passo 2</p>
-      <h2>Os campos novos, um por um</h2>
-      <p>As telas abaixo são do Emissor Nacional (nfse.gov.br). Os campos aparecem na emissão da nota, logo depois dos dados do tomador e do serviço.</p>
-    </div>
-    <div class="passos" id="passos"></div>
-  </div>
-</section>
 
-<section id="manual">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Passo a passo completo</p>
-      <h2>Manual de emissão de notas fiscais</h2>
-      <p>Do login ao cancelamento, no Emissor Nacional (nfse.gov.br). Escolha o regime da sua empresa: alguns passos mudam.</p>
-    </div>
-    <div class="regime" role="group" aria-label="Regime tributário da empresa (manual)">
-      <span class="lbl">Minha empresa é:</span>
-      <button class="chip" type="button" data-regime="simples" aria-pressed="true">Simples Nacional</button>
-      <button class="chip" type="button" data-regime="mei" aria-pressed="false">MEI</button>
-      <button class="chip" type="button" data-regime="normal" aria-pressed="false">Lucro Presumido</button>
-    </div>
-    <div class="passos manual" id="manual-passos"></div>
-  </div>
-</section>
 
 <section id="prazos">
   <div class="wrap">
@@ -409,6 +434,17 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
       <h2>Dúvidas comuns</h2>
     </div>
     <div id="faq"></div>
+  </div>
+</section>
+
+<section id="campos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Referência</p>
+      <h2>Os campos novos, um por um</h2>
+      <p>Explicação de cada campo novo do Emissor Nacional (nfse.gov.br), para consultar quando bater dúvida. No manual, esses campos aparecem destacados em verde.</p>
+    </div>
+    <div class="passos" id="passos"></div>
   </div>
 </section>
 
@@ -573,6 +609,9 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
       b.type = 'button'; b.className = 'chip'; b.textContent = nome; b.dataset.cod = cod;
       b.addEventListener('click', () => { $('#busca').value = nome; abrir(cod, true); });
       sg.appendChild(b);
+      const bm = b.cloneNode(true);
+      bm.addEventListener('click', () => { $('#busca-manual').value = nome; escolherServico(cod); });
+      $('#sugest-manual').appendChild(bm);
     }
     aplicarRegime();
   }
@@ -580,7 +619,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   // ---------- manual de emissão: um fluxo por regime, baseado nos manuais oficiais da Custom ----------
   // As telas do portal são reproduzidas em HTML (nítidas em qualquer tamanho, sem dados de ninguém): TELAS + tela().
   // tela: nome em TELAS. img: imagem em site/img (sem .png). novo: campo da reforma. img2/cap2: segunda imagem.
-  const CONSULTA = '<a class="link-consulta" href="#consulta">consulte o seu serviço no passo 1</a>';
+  const CONSULTA = '<a class="link-consulta" href="#escolha-servico">escolha o seu serviço no início do manual</a>';
   const SVG = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>',
     nova: '<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="17" r="4.5" fill="#e0a21a"/><path d="M16 14.5v5M13.5 17h5" stroke="#fff" stroke-width="1.6"/></svg>',
@@ -689,9 +728,9 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   const P_IBS = { t: 'Preencher as informações IBS/CBS?', tela: 'ibs', novo: true };
   const P_EMITENTE_H = '<p>Em "Você irá emitir esta NFS-e como?", marque <b>Prestador/Fornecedor</b> (você é quem presta o serviço). Os dados do emitente são puxados do cadastro: confira o município, o CNPJ e a razão social.</p>';
   const P_LOCAL_CTN = { t: 'Local da prestação e código de tributação nacional', tela: 'localCtn', h: '<p>Em <b>Local do fornecimento/prestação do serviço</b>, selecione o país e o município onde o serviço foi prestado. Depois, no campo <b>Código de Tributação Nacional</b>, digite a atividade ou o CNAE: o sistema mostra o código a selecionar (no exemplo, 04.16.01 Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' };
-  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista (no exemplo, 123019800 Serviços de psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' };
-  const P_CST = { t: 'IBS/CBS: situação e classificação tributária', tela: 'cst', novo: true, h: '<p>Logo abaixo do NBS vêm dois campos: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
-  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
+  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, sug: 'nbs', h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista (no exemplo, 123019800 Serviços de psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' };
+  const P_CST = { t: 'IBS/CBS: situação e classificação tributária', tela: 'cst', novo: true, sug: 'cst', h: '<p>Logo abaixo do NBS vêm dois campos: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
+  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, sug: 'indop', h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
   const P_DESCRICAO = { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço/Fornecimento</b> os detalhes da prestação de serviços realizada.</p>' };
   const P_INFOCOMPL = { t: 'Informações complementares', tela: 'infoCompl', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b>, <b>Informações complementares</b> e <b>Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto</b> <b>não</b> devem ser preenchidos. Clique em <b>Avançar</b>.</p>' };
   const P_VALORES = { t: 'Valores do serviço', tela: 'valores', h: '<p>Em <b>Valor da operação/serviço prestado</b>, preencha o valor da nota fiscal. Se deu desconto na própria nota, informe em <b>Desconto incondicionado</b>; ele reduz a base do ISS e do IBS/CBS.</p>' };
@@ -822,12 +861,13 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
       if (img) fig = `<figure data-zoom="img/${img}.png" title="Toque para ampliar"><img src="img/${img}.png" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>`;
       else if (p.tela) fig = `<figure class="tela-fig"><div class="tela" role="img" aria-label="${esc('Reprodução da tela do passo ' + (i + 1) + ': ' + p.t)}">${tela(p.tela, p.op)}</div><figcaption><span>Reprodução da tela do Emissor Nacional de NFS-e</span><b>O destaque roxo mostra onde agir</b></figcaption></figure>`;
       const extra = img2 ? `<figure data-zoom="img/${img2}.png" title="Toque para ampliar"><img src="img/${img2}.png" alt="${esc(p.alt2 || cap2 || '')}" loading="lazy"><figcaption><span>${esc(cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
-      return `<article class="passo" id="manual-${i + 1}">
+      return `<article class="passo${p.novo ? ' novo' : ''}" id="manual-${i + 1}">
         <div class="txt"><h3><span class="num">${i + 1}</span>${esc(p.t)}${p.novo ? ' <span class="tag"><span class="ok">Campo novo</span></span>' : ''}</h3></div>
         ${fig}
-        <div class="txt">${p.h}</div>${extra}
+        <div class="txt">${p.h}</div>${sugHtml(p.sug)}${extra}
       </article>`;
     }).join('');
+    ligarNbs(el);
   }
 
   function aplicarRegime() {
@@ -890,19 +930,91 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     out.sort((a, b) => b.score - a.score || a.e.s.c.localeCompare(b.e.s.c));
     return out.slice(0, 30).map(o => o.e.s);
   }
-  function renderResultados(lista, q) {
-    const r = $('#results');
+  function renderResultados(lista, q, r = $('#results'), pick = c => abrir(c, true)) {
     if (!q || norm(q).trim().length < 2) { r.innerHTML = ''; return; }
     if (!lista.length) { r.innerHTML = '<p class="hint">Nenhum serviço encontrado com esse termo. Tente outra palavra (ex.: "consultoria", "manutenção") ou o código de tributação nacional.</p>'; return; }
     r.innerHTML = `<p class="hint">${lista.length} resultado${lista.length > 1 ? 's' : ''}. Clique no seu serviço:</p>` + lista.map(s => `
       <button type="button" class="rs" data-cod="${esc(s.c)}"><span class="code">${esc(s.c)}</span><span>${esc(s.d)}</span><span class="grp">${esc(DATA.grupos[s.item] || '')}</span></button>`).join('');
-    r.querySelectorAll('.rs').forEach(b => b.addEventListener('click', () => abrir(b.dataset.cod, true)));
+    r.querySelectorAll('.rs').forEach(b => b.addEventListener('click', () => pick(b.dataset.cod)));
   }
   let timer = null;
   $('#busca').addEventListener('input', e => {
     clearTimeout(timer);
     timer = setTimeout(() => { if (DATA) renderResultados(buscar(e.target.value), e.target.value); }, 120);
   });
+  let timerM = null;
+  $('#busca-manual').addEventListener('input', e => {
+    clearTimeout(timerM);
+    timerM = setTimeout(() => { if (DATA) renderResultados(buscar(e.target.value), e.target.value, $('#results-manual'), escolherServico); }, 120);
+  });
+
+  // ---------- serviço escolhido no manual ----------
+  function escolherServico(cod) {
+    const s = DATA.servicos.find(x => x.c === cod);
+    if (!s) return;
+    atual = s; nbsSel = null;
+    $('#results-manual').innerHTML = '';
+    $('#busca-manual').value = s.d;
+    renderEscolha(); renderManual(); renderDetalhe(s);
+    const h = 's' + cod.replace(/\./g, '');
+    if (location.hash !== '#' + h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+    const el = $('#servico-manual'); if (el) el.scrollIntoView({ block: 'center' });
+  }
+  function renderEscolha() {
+    const el = $('#servico-manual');
+    if (!el) return;
+    if (!atual) { el.innerHTML = ''; return; }
+    const c = calcCodigos(atual);
+    const nbs = c.nbsList.length > 1 ? `<p class="ajuda">Este serviço admite ${c.nbsList.length} itens NBS. Toque no que descreve o que você fez nesta nota: os códigos dos passos seguintes mudam conforme o item.</p><div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '';
+    el.innerHTML = `<div class="card-serv"><div class="cab"><span class="code">${esc(atual.c)}</span><b>${esc(atual.d)}</b><button type="button" class="trocar" id="trocar-serv">Trocar serviço</button></div>${nbs}<p class="ajuda">Os códigos deste serviço aparecem nos passos destacados em verde, prontos para copiar. Cliente no exterior? Veja a <a href="#detalhe">consulta detalhada</a>.</p></div>`;
+    $('#trocar-serv').addEventListener('click', () => { atual = null; nbsSel = null; $('#busca-manual').value = ''; renderEscolha(); renderManual(); $('#busca-manual').focus(); });
+    ligarNbs(el);
+  }
+  // escolha do item NBS (no cartão do serviço ou no passo do NBS): sincroniza manual e consulta detalhada
+  function ligarNbs(root) {
+    root.querySelectorAll('[data-nbs-m]').forEach(o => {
+      const sel = () => { nbsSel = o.dataset.nbsM; const y = window.scrollY; renderEscolha(); renderManual(); if (atual) renderDetalhe(atual); window.scrollTo(0, y); };
+      o.addEventListener('click', e => { if (e.target.closest('[data-copy]')) return; sel(); });
+      o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(); } });
+    });
+    root.querySelectorAll('[data-copy]').forEach(b => { if (b.dataset.ligado) return; b.dataset.ligado = '1'; b.addEventListener('click', e => { e.stopPropagation(); copiar(b.dataset.copy); }); });
+  }
+  function calcCodigos(s) {
+    const nbsList = s.nbs.length ? s.nbs : [...new Set(s.x.map(x => x.n).filter(Boolean))];
+    const sel = nbsList.includes(nbsSel) ? nbsSel : (nbsList.length === 1 ? nbsList[0] : null);
+    const linhas = sel ? s.x.filter(x => x.n === sel) : [];
+    const ioList = [...new Set(linhas.map(x => x.o).filter(Boolean))];
+    if (ioList.some(o => o.startsWith('0301')) && !ioList.includes('100301')) ioList.push('100301');
+    const ccList = [...new Set(linhas.map(x => x.c).filter(Boolean))];
+    return { nbsList, sel, aguardando: nbsList.length > 1 && !sel, linhas, ioList, ccList, ccGeral: ccList.filter(c => c.startsWith('000')), ccOutros: ccList.filter(c => !c.startsWith('000')), locais: o => [...new Set(linhas.filter(x => x.o === o && x.l).map(x => x.l))] };
+  }
+  function optNbs(n, c) {
+    const multi = c.nbsList.length > 1;
+    return `<div class="opt${multi ? ' sel' : ''}${n === c.sel ? ' on' : ''}"${multi ? ` role="radio" tabindex="0" aria-checked="${n === c.sel}" data-nbs-m="${esc(n)}"` : ''}><span class="cod">${esc(n.replace(/\./g, ''))}</span><span class="des">${esc(DATA.nbs[n] || 'Descrição não localizada na tabela NBS')}</span>${copyBtn(n.replace(/\./g, ''))}</div>`;
+  }
+  function optIo(o, c) {
+    const io = DATA.indop[o] || {}; const l = io.li && io.li !== '-' ? [io.li] : (io.l ? [io.l] : c.locais(o));
+    const dica = o === '100301' && c.ioList.some(x => x.startsWith('0301')) ? 'Atendimento feito ONLINE (vídeo, telefone, à distância), mesmo que só em parte. O IBS vai para o município do cliente.' : IO_DICA[o];
+    return `<div class="opt"><span class="cod">${esc(o)}</span><span class="des">${esc(io.t || 'Indicador de operação')}${dica ? `<span class="dica"><b>Quando usar:</b> ${esc(dica)}</span>` : ''}${l.length ? `<small>Local da operação no portal: ${esc(l.join(' · '))}</small>` : ''}</span>${copyBtn(o)}</div>`;
+  }
+  function optCc(c) {
+    const d = DATA.cclass[c]; if (!d) return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des">Código não localizado na tabela vigente</span>${copyBtn(c)}</div>`;
+    const r = red(d);
+    return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des"><b>CST ${esc(d.cst)}</b> · ${esc(d.cstDesc)}<small>${esc(d.nome)}</small></span>${copyBtn(c)}<span class="tag">${r ? `<span class="ok">${esc(r)}</span>` : '<span>Alíquota padrão</span>'}<span>${esc(d.fund)}</span></span></div>`;
+  }
+  // caixa verde dentro do passo do manual com os códigos do serviço escolhido
+  function sugHtml(tipo) {
+    if (!tipo) return '';
+    if (!atual) return '<div class="sug"><span class="lbl">Código do seu serviço</span><p class="vazio">Escolha o seu serviço no <a href="#escolha-servico">início do manual</a> para ver aqui o código a preencher.</p></div>';
+    const c = calcCodigos(atual);
+    const lbl = `<span class="lbl">Para o seu serviço<small>${esc(atual.c)} · ${esc(atual.d)}</small></span>`;
+    const esperaNbs = '<p class="vazio">Escolha primeiro o item NBS (no passo "Item da NBS" ou no cartão do serviço). O código deste campo muda conforme o item.</p>';
+    let corpo = '';
+    if (tipo === 'nbs') corpo = c.nbsList.length ? (c.nbsList.length > 1 ? `<p class="ajuda">A tabela oficial admite ${c.nbsList.length} itens NBS para este serviço. Toque no que descreve melhor o que você fez nesta nota.</p>` : '<p class="ajuda">Digite o código no campo "Item da NBS" e selecione na lista.</p>') + `<div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz item NBS para este código. Fale com a Custom antes de emitir.</div>';
+    else if (tipo === 'indop') corpo = c.aguardando ? esperaNbs : (c.ioList.length ? `<p class="ajuda">${c.ioList.length > 1 ? 'Há mais de um indicador possível. A diferença é onde o serviço foi feito; veja em cada opção quando usar.' : 'Selecione este código na lista "Código indicador da operação".'}</p><div class="resp">${c.ioList.map(o => optIo(o, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz indicador de operação para este código. Fale com a Custom antes de emitir.</div>');
+    else if (tipo === 'cst') corpo = c.aguardando ? esperaNbs : (c.ccList.length ? (c.ccList.length === 1 ? `<p class="ajuda">Selecione o CST <b>${esc((DATA.cclass[c.ccList[0]] || {}).cst || c.ccList[0].slice(0, 3))}</b> e depois o cClassTrib <b>${esc(c.ccList[0])}</b>.</p><div class="resp">${optCc(c.ccList[0])}</div>` : `<p class="ajuda">A tabela oficial admite mais de uma classificação. Use a regra geral, salvo se a sua operação se enquadrar exatamente na hipótese com redução. Em dúvida, confirme com a Custom.</p>${c.ccGeral.length ? `<p class="eyebrow">Regra geral</p><div class="resp">${c.ccGeral.map(optCc).join('')}</div>` : ''}${c.ccOutros.length ? `<p class="eyebrow">Somente se a operação se enquadrar</p><div class="resp">${c.ccOutros.map(optCc).join('')}</div>` : ''}`) : '<div class="note warn">A tabela oficial não traz classificação para este código. Fale com a Custom antes de emitir.</div>');
+    return `<div class="sug">${lbl}${corpo}</div>`;
+  }
 
   // ---------- detalhe ----------
   let atual = null;
@@ -912,6 +1024,8 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     atual = s; nbsSel = null;
     $('#results').innerHTML = '';
     renderDetalhe(s);
+    $('#busca-manual').value = s.d; $('#results-manual').innerHTML = '';
+    renderEscolha(); renderManual();
     const h = 's' + cod.replace(/\./g, '');
     if (location.hash !== '#' + h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
     if (scroll) $('#detalhe').scrollIntoView({ block: 'start' });
@@ -940,7 +1054,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const ccGeral = ccList.filter(c => c.startsWith('000'));
     const ccOutros = ccList.filter(c => !c.startsWith('000'));
 
-    const nbsHtml = nbsList.length ? nbsList.map(n => `<div class="opt${nbsList.length > 1 ? ' sel' : ''}${n === nbsSel ? ' on' : ''}" ${nbsList.length > 1 ? `role="radio" tabindex="0" aria-checked="${n === nbsSel}" data-nbs="${esc(n)}"` : ''}><span class="cod">${esc(n)}</span><span class="des">${esc(DATA.nbs[n] || 'Descrição não localizada na tabela NBS')}</span>${copyBtn(n)}</div>`).join('')
+    const nbsHtml = nbsList.length ? nbsList.map(n => `<div class="opt${nbsList.length > 1 ? ' sel' : ''}${n === nbsSel ? ' on' : ''}" ${nbsList.length > 1 ? `role="radio" tabindex="0" aria-checked="${n === nbsSel}" data-nbs="${esc(n)}"` : ''}><span class="cod">${esc(n.replace(/\./g, ''))}</span><span class="des">${esc(DATA.nbs[n] || 'Descrição não localizada na tabela NBS')}</span>${copyBtn(n.replace(/\./g, ''))}</div>`).join('')
       : '<div class="note warn">A tabela oficial não traz item NBS para este código. Fale com a Custom antes de emitir.</div>';
     const nbsAjuda = nbsList.length > 1 ? `A tabela oficial admite ${nbsList.length} itens NBS para este serviço. Toque no que descreve melhor o que você fez nesta nota. O indicador da operação e o CST/cClassTrib dependem do item escolhido e só aparecem depois da escolha.` : 'Digite o código no campo "Item da NBS" e selecione na lista.';
     const espera = '<div class="note">Escolha primeiro o item NBS no campo 4. O código deste campo muda conforme o item selecionado.</div>';
@@ -1003,7 +1117,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
       </div>`;
     $('#detalhe').querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); copiar(b.dataset.copy); }));
     $('#detalhe').querySelectorAll('[data-nbs]').forEach(el => {
-      const sel = () => { nbsSel = el.dataset.nbs; const y = window.scrollY; renderDetalhe(s); window.scrollTo(0, y); };
+      const sel = () => { nbsSel = el.dataset.nbs; const y = window.scrollY; renderDetalhe(s); renderEscolha(); renderManual(); window.scrollTo(0, y); };
       el.addEventListener('click', sel);
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(); } });
     });

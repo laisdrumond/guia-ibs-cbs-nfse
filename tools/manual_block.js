@@ -1,7 +1,7 @@
   // ---------- manual de emissão: um fluxo por regime, baseado nos manuais oficiais da Custom ----------
   // As telas do portal são reproduzidas em HTML (nítidas em qualquer tamanho, sem dados de ninguém): TELAS + tela().
   // tela: nome em TELAS. img: imagem em site/img (sem .png). novo: campo da reforma. img2/cap2: segunda imagem.
-  const CONSULTA = '<a class="link-consulta" href="#consulta">consulte o seu serviço no passo 1</a>';
+  const CONSULTA = '<a class="link-consulta" href="#escolha-servico">escolha o seu serviço no início do manual</a>';
   const SVG = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>',
     nova: '<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="17" r="4.5" fill="#e0a21a"/><path d="M16 14.5v5M13.5 17h5" stroke="#fff" stroke-width="1.6"/></svg>',
@@ -110,9 +110,9 @@
   const P_IBS = { t: 'Preencher as informações IBS/CBS?', tela: 'ibs', novo: true };
   const P_EMITENTE_H = '<p>Em "Você irá emitir esta NFS-e como?", marque <b>Prestador/Fornecedor</b> (você é quem presta o serviço). Os dados do emitente são puxados do cadastro: confira o município, o CNPJ e a razão social.</p>';
   const P_LOCAL_CTN = { t: 'Local da prestação e código de tributação nacional', tela: 'localCtn', h: '<p>Em <b>Local do fornecimento/prestação do serviço</b>, selecione o país e o município onde o serviço foi prestado. Depois, no campo <b>Código de Tributação Nacional</b>, digite a atividade ou o CNAE: o sistema mostra o código a selecionar (no exemplo, 04.16.01 Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' };
-  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista (no exemplo, 123019800 Serviços de psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' };
-  const P_CST = { t: 'IBS/CBS: situação e classificação tributária', tela: 'cst', novo: true, h: '<p>Logo abaixo do NBS vêm dois campos: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
-  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
+  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, sug: 'nbs', h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista (no exemplo, 123019800 Serviços de psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' };
+  const P_CST = { t: 'IBS/CBS: situação e classificação tributária', tela: 'cst', novo: true, sug: 'cst', h: '<p>Logo abaixo do NBS vêm dois campos: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
+  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, sug: 'indop', h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
   const P_DESCRICAO = { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço/Fornecimento</b> os detalhes da prestação de serviços realizada.</p>' };
   const P_INFOCOMPL = { t: 'Informações complementares', tela: 'infoCompl', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b>, <b>Informações complementares</b> e <b>Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto</b> <b>não</b> devem ser preenchidos. Clique em <b>Avançar</b>.</p>' };
   const P_VALORES = { t: 'Valores do serviço', tela: 'valores', h: '<p>Em <b>Valor da operação/serviço prestado</b>, preencha o valor da nota fiscal. Se deu desconto na própria nota, informe em <b>Desconto incondicionado</b>; ele reduz a base do ISS e do IBS/CBS.</p>' };
@@ -243,11 +243,12 @@
       if (img) fig = `<figure data-zoom="img/${img}.png" title="Toque para ampliar"><img src="img/${img}.png" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>`;
       else if (p.tela) fig = `<figure class="tela-fig"><div class="tela" role="img" aria-label="${esc('Reprodução da tela do passo ' + (i + 1) + ': ' + p.t)}">${tela(p.tela, p.op)}</div><figcaption><span>Reprodução da tela do Emissor Nacional de NFS-e</span><b>O destaque roxo mostra onde agir</b></figcaption></figure>`;
       const extra = img2 ? `<figure data-zoom="img/${img2}.png" title="Toque para ampliar"><img src="img/${img2}.png" alt="${esc(p.alt2 || cap2 || '')}" loading="lazy"><figcaption><span>${esc(cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
-      return `<article class="passo" id="manual-${i + 1}">
+      return `<article class="passo${p.novo ? ' novo' : ''}" id="manual-${i + 1}">
         <div class="txt"><h3><span class="num">${i + 1}</span>${esc(p.t)}${p.novo ? ' <span class="tag"><span class="ok">Campo novo</span></span>' : ''}</h3></div>
         ${fig}
-        <div class="txt">${p.h}</div>${extra}
+        <div class="txt">${p.h}</div>${sugHtml(p.sug)}${extra}
       </article>`;
     }).join('');
+    ligarNbs(el);
   }
 
