@@ -279,9 +279,9 @@
       const img = real ? (Array.isArray(real) ? real[0] : real) : p.img;
       const img2 = real && Array.isArray(real) ? real[1] : p.img2;
       const cap2 = real && Array.isArray(real) ? real[2] : p.cap2;
-      if (img) fig = `<figure data-zoom="img/${img}.png" title="Toque para ampliar"><img src="img/${img}.png" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>`;
+      if (img) fig = `<figure data-zoom="img/${img}.png${ASSET_V}" title="Toque para ampliar"><img src="img/${img}.png${ASSET_V}" alt="${esc('Tela do passo ' + (i + 1) + ': ' + p.t)}" loading="lazy"><figcaption><span>Tela do Emissor Nacional de NFS-e</span><b>Toque para ampliar</b></figcaption></figure>`;
       else if (p.tela) fig = `<figure class="tela-fig"><div class="tela" role="img" aria-label="${esc('Reprodução da tela do passo ' + (i + 1) + ': ' + p.t)}">${tela(p.tela, p.op)}</div><figcaption><span>Reprodução da tela do Emissor Nacional de NFS-e</span><b>O destaque roxo mostra onde agir</b></figcaption></figure>`;
-      const extra = img2 ? `<figure data-zoom="img/${img2}.png" title="Toque para ampliar"><img src="img/${img2}.png" alt="${esc(p.alt2 || cap2 || '')}" loading="lazy"><figcaption><span>${esc(cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
+      const extra = img2 ? `<figure data-zoom="img/${img2}.png${ASSET_V}" title="Toque para ampliar"><img src="img/${img2}.png${ASSET_V}" alt="${esc(p.alt2 || cap2 || '')}" loading="lazy"><figcaption><span>${esc(cap2 || '')}</span><b>Toque para ampliar</b></figcaption></figure>` : '';
       return `<article class="passo${p.ext ? ' ext' : (p.novo ? ' novo' : '')}" id="manual-${i + 1}">
         <div class="txt"><h3><span class="num">${i + 1}</span>${esc(p.t)}${p.ext ? ' <span class="tag"><span>Exterior</span></span>' : (p.novo ? ' <span class="tag"><span class="ok">Campo novo</span></span>' : '')}</h3></div>
         ${fig}
