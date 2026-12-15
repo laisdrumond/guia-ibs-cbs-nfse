@@ -197,6 +197,10 @@ section + section { border-top: 1px solid var(--line); }
 .manual .sug .vazio, .manual .sug .ajuda { color: var(--fg-2); font-size: .98rem; }
 .manual .sug .resp { display: grid; gap: .4rem; }
 .manual .sug .eyebrow { margin-top: .25rem; }
+.par { display: grid; gap: .3rem; }
+.par + .par { margin-top: .5rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
+.campo-lbl { font-family: var(--f-titulo); text-transform: uppercase; letter-spacing: .04em; font-size: .82rem; font-weight: 700; color: var(--fg-2); margin: 0; }
+.par .campo-lbl + .opt { margin-bottom: .25rem; }
 /* passos próprios de cliente no exterior: mesma cor do bloco de exportação da consulta */
 .manual .passo.ext { border: 2px solid var(--red-line); border-radius: 12px; padding: 1rem 1.1rem 1.4rem; background: var(--red-bg); }
 .manual .passo.ext .num { background: var(--red-line); color: #fff; }
@@ -870,7 +874,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const lbl = '<span class="lbl">Cliente no exterior<small>exportação de serviço</small></span>';
     if (tipo === 'cst') {
       const d = DATA && DATA.cclass['410004'];
-      return `<div class="sug">${lbl}<p class="ajuda">Selecione o CST <b>410</b> e depois o cClassTrib <b>410004</b>.</p><div class="resp"><div class="opt"><span class="cod">410004</span><span class="des"><b>CST 410</b> · ${esc(d ? d.cstDesc : 'Imunidade e não incidência')}<small>${esc(d ? d.nome : 'Exportações de bens e serviços')}</small></span>${copyBtn('410004')}<span class="tag"><span class="ok">Sem IBS e sem CBS</span><span>art. 8º LC 214/2025</span></span></div></div></div>`;
+      return `<div class="sug">${lbl}<p class="ajuda">No portal são dois campos, um abaixo do outro: no primeiro selecione o CST <b>410</b>; no segundo, o cClassTrib <b>410004</b>.</p><div class="resp">${optCc('410004', { cst: '410', cstDesc: 'Imunidade e não incidência', nome: 'Exportações de bens e serviços', fund: 'art. 8º LC 214/2025' })}</div></div>`;
     }
     const EXT = { '100301': '100302', '100101': '100102', '100501': '100502' };
     const c = atual ? calcCodigos(atual) : null;
@@ -1056,10 +1060,12 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const dica = o === '100301' && c.ioList.some(x => x.startsWith('0301')) ? 'Atendimento feito ONLINE (vídeo, telefone, à distância), mesmo que só em parte. O IBS vai para o município do cliente.' : IO_DICA[o];
     return `<div class="opt"><span class="cod">${esc(o)}</span><span class="des">${esc(io.t || 'Indicador de operação')}${dica ? `<span class="dica"><b>Quando usar:</b> ${esc(dica)}</span>` : ''}${l.length ? `<small>Local da operação no portal: ${esc(l.join(' · '))}</small>` : ''}</span>${copyBtn(o)}</div>`;
   }
-  function optCc(c) {
-    const d = DATA.cclass[c]; if (!d) return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des">Código não localizado na tabela vigente</span>${copyBtn(c)}</div>`;
-    const r = red(d);
-    return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des"><b>CST ${esc(d.cst)}</b> · ${esc(d.cstDesc)}<small>${esc(d.nome)}</small></span>${copyBtn(c)}<span class="tag">${r ? `<span class="ok">${esc(r)}</span>` : '<span>Alíquota padrão</span>'}<span>${esc(d.fund)}</span></span></div>`;
+  // CST e cClassTrib como dois itens separados, na ordem em que os campos aparecem no portal
+  function optCc(c, fallback) {
+    const d = DATA.cclass[c] || fallback;
+    if (!d) return `<div class="par"><p class="campo-lbl">2º campo · Código de Classificação Tributária</p><div class="opt"><span class="cod">${esc(c)}</span><span class="des">Código não localizado na tabela vigente</span>${copyBtn(c)}</div></div>`;
+    const cst = d.cst || c.slice(0, 3); const r = d.tagOk || (String(cst) === '410' ? 'Sem IBS e sem CBS' : red(d));
+    return `<div class="par"><p class="campo-lbl">1º campo · Código de Situação Tributária</p><div class="opt"><span class="cod">${esc(cst)}</span><span class="des">${esc(d.cstDesc)}</span>${copyBtn(cst)}</div><p class="campo-lbl">2º campo · Código de Classificação Tributária</p><div class="opt"><span class="cod">${esc(c)}</span><span class="des">${esc(d.nome)}</span>${copyBtn(c)}<span class="tag">${r ? `<span class="ok">${esc(r)}</span>` : '<span>Alíquota padrão</span>'}${d.fund ? `<span>${esc(d.fund)}</span>` : ''}</span></div></div>`;
   }
   // bloco vermelho: cliente no exterior (exportação de serviço). indicador "adquirente no exterior" + CST 410 / 410004 (art. 8º LC 214)
   const EXT_MAP = { '100301': '100302', '100101': '100102', '100501': '100502' };
@@ -1093,7 +1099,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     if (tipo === 'ctn') corpo = `<p class="ajuda">Digite o código ou o nome no campo <b>Código de Tributação Nacional</b> e selecione na lista.</p><div class="resp"><div class="opt"><span class="cod">${esc(atual.c)}</span><span class="des">${esc(atual.d)}<small>${esc(DATA.grupos[atual.item] || '')}</small></span>${copyBtn(atual.c)}</div></div>`;
     else if (tipo === 'nbs') corpo = c.nbsList.length ? (c.nbsList.length > 1 ? `<p class="ajuda">A tabela oficial admite ${c.nbsList.length} itens NBS para este serviço. Toque no que descreve melhor o que você fez nesta nota.</p>` : '<p class="ajuda">Digite o código no campo "Item da NBS" e selecione na lista.</p>') + `<div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz item NBS para este código. Fale com a Custom antes de emitir.</div>';
     else if (tipo === 'indop') corpo = c.aguardando ? esperaNbs : (c.ioList.length ? `<p class="ajuda">${c.ioList.length > 1 ? 'Há mais de um indicador possível. A diferença é onde o serviço foi feito; veja em cada opção quando usar.' : 'Selecione este código na lista "Código indicador da operação".'}</p><div class="resp">${c.ioList.map(o => optIo(o, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz indicador de operação para este código. Fale com a Custom antes de emitir.</div>');
-    else if (tipo === 'cst') corpo = c.aguardando ? esperaNbs : (c.ccList.length ? (c.ccList.length === 1 ? `<p class="ajuda">Selecione o CST <b>${esc((DATA.cclass[c.ccList[0]] || {}).cst || c.ccList[0].slice(0, 3))}</b> e depois o cClassTrib <b>${esc(c.ccList[0])}</b>.</p><div class="resp">${optCc(c.ccList[0])}</div>` : `<p class="ajuda">A tabela oficial admite mais de uma classificação. Use a regra geral, salvo se a sua operação se enquadrar exatamente na hipótese com redução. Em dúvida, confirme com a Custom.</p>${c.ccGeral.length ? `<p class="eyebrow">Regra geral</p><div class="resp">${c.ccGeral.map(optCc).join('')}</div>` : ''}${c.ccOutros.length ? `<p class="eyebrow">Somente se a operação se enquadrar</p><div class="resp">${c.ccOutros.map(optCc).join('')}</div>` : ''}`) : '<div class="note warn">A tabela oficial não traz classificação para este código. Fale com a Custom antes de emitir.</div>');
+    else if (tipo === 'cst') corpo = c.aguardando ? esperaNbs : (c.ccList.length ? (c.ccList.length === 1 ? `<p class="ajuda">No portal são dois campos, um abaixo do outro: no primeiro selecione o CST <b>${esc((DATA.cclass[c.ccList[0]] || {}).cst || c.ccList[0].slice(0, 3))}</b>; no segundo, o cClassTrib <b>${esc(c.ccList[0])}</b>.</p><div class="resp">${optCc(c.ccList[0])}</div>` : `<p class="ajuda">A tabela oficial admite mais de uma classificação. Use a regra geral, salvo se a sua operação se enquadrar exatamente na hipótese com redução. Em dúvida, confirme com a Custom.</p>${c.ccGeral.length ? `<p class="eyebrow">Regra geral</p><div class="resp">${c.ccGeral.map(optCc).join('')}</div>` : ''}${c.ccOutros.length ? `<p class="eyebrow">Somente se a operação se enquadrar</p><div class="resp">${c.ccOutros.map(optCc).join('')}</div>` : ''}`) : '<div class="note warn">A tabela oficial não traz classificação para este código. Fale com a Custom antes de emitir.</div>');
     return `<div class="sug">${lbl}${corpo}</div>`;
   }
 
@@ -1145,12 +1151,10 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
       : '<div class="note warn">A tabela oficial não traz indicador de operação para este código. Fale com a Custom antes de emitir.</div>';
     const ioAjuda = ioList.length > 1 ? 'Há mais de um indicador possível para este serviço. A diferença é onde o serviço foi feito, porque isso define para qual município vai o IBS. Veja em cada opção quando usar e escolha a que descreve esta nota.' : 'Selecione este código na lista "Código indicador da operação".';
 
-    const ccHtml = c => { const d = DATA.cclass[c]; if (!d) return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des">Código não localizado na tabela vigente</span>${copyBtn(c)}</div>`;
-      const r = red(d);
-      return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des"><b>CST ${esc(d.cst)}</b> · ${esc(d.cstDesc)}<small>${esc(d.nome)}</small></span>${copyBtn(c)}<span class="tag">${r ? `<span class="ok">${esc(r)}</span>` : '<span>Alíquota padrão</span>'}<span>${esc(d.fund)}</span></span></div>`; };
+    const ccHtml = optCc;
     let ccAjuda, ccBody;
     if (!ccList.length) { ccAjuda = ''; ccBody = '<div class="note warn">A tabela oficial não traz classificação para este código. Fale com a Custom antes de emitir.</div>'; }
-    else if (ccList.length === 1) { const d = DATA.cclass[ccList[0]]; ccAjuda = `Selecione o CST <b>${esc(d ? d.cst : ccList[0].slice(0, 3))}</b> e depois o cClassTrib <b>${esc(ccList[0])}</b>.`; ccBody = ccHtml(ccList[0]); }
+    else if (ccList.length === 1) { const d = DATA.cclass[ccList[0]]; ccAjuda = `No portal são dois campos, um abaixo do outro: no primeiro selecione o CST <b>${esc(d ? d.cst : ccList[0].slice(0, 3))}</b>; no segundo, o cClassTrib <b>${esc(ccList[0])}</b>.`; ccBody = ccHtml(ccList[0]); }
     else {
       ccAjuda = 'A tabela oficial admite mais de uma classificação para este serviço. Use a regra geral (tributação integral) salvo se a sua operação se enquadrar exatamente na hipótese com redução. Em dúvida, confirme com a Custom.';
       ccBody = (ccGeral.length ? `<p class="eyebrow">Regra geral</p>${ccGeral.map(ccHtml).join('')}` : '') + (ccOutros.length ? `<p class="eyebrow" style="margin-top:.5rem">Somente se a operação se enquadrar</p>${ccOutros.map(ccHtml).join('')}` : '');

@@ -238,7 +238,7 @@
     const lbl = '<span class="lbl">Cliente no exterior<small>exportação de serviço</small></span>';
     if (tipo === 'cst') {
       const d = DATA && DATA.cclass['410004'];
-      return `<div class="sug">${lbl}<p class="ajuda">Selecione o CST <b>410</b> e depois o cClassTrib <b>410004</b>.</p><div class="resp"><div class="opt"><span class="cod">410004</span><span class="des"><b>CST 410</b> · ${esc(d ? d.cstDesc : 'Imunidade e não incidência')}<small>${esc(d ? d.nome : 'Exportações de bens e serviços')}</small></span>${copyBtn('410004')}<span class="tag"><span class="ok">Sem IBS e sem CBS</span><span>art. 8º LC 214/2025</span></span></div></div></div>`;
+      return `<div class="sug">${lbl}<p class="ajuda">No portal são dois campos, um abaixo do outro: no primeiro selecione o CST <b>410</b>; no segundo, o cClassTrib <b>410004</b>.</p><div class="resp">${optCc('410004', { cst: '410', cstDesc: 'Imunidade e não incidência', nome: 'Exportações de bens e serviços', fund: 'art. 8º LC 214/2025' })}</div></div>`;
     }
     const EXT = { '100301': '100302', '100101': '100102', '100501': '100502' };
     const c = atual ? calcCodigos(atual) : null;
