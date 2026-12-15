@@ -109,10 +109,10 @@
   const P_DATA = { t: 'Data de competência', tela: 'data', h: '<p>Informe a data da prestação do serviço. O portal avisa logo abaixo: o IBS/CBS pode ser preenchido em notas com competência a partir de 01/01/2026 e passa a ser <b>obrigatório</b> nas notas com competência a partir de <b>01/01/2027</b>.</p>' };
   const P_IBS = { t: 'Preencher as informações IBS/CBS?', tela: 'ibs', novo: true };
   const P_EMITENTE_H = '<p>Em "Você irá emitir esta NFS-e como?", marque <b>Prestador/Fornecedor</b> (você é quem presta o serviço). Os dados do emitente são puxados do cadastro: confira o município, o CNPJ e a razão social.</p>';
-  const P_LOCAL_CTN = { t: 'Local da prestação e código de tributação nacional', tela: 'localCtn', h: '<p>Em <b>Local do fornecimento/prestação do serviço</b>, selecione o país e o município onde o serviço foi prestado. Depois, no campo <b>Código de Tributação Nacional</b>, digite a atividade ou o CNAE: o sistema mostra o código a selecionar (no exemplo, 04.16.01 Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' };
-  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, sug: 'nbs', h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista (no exemplo, 123019800 Serviços de psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' };
+  const P_LOCAL_CTN = { t: 'Local da prestação e código de tributação nacional', tela: 'localCtn', sug: 'ctn', h: '<p>Em <b>Local do fornecimento/prestação do serviço</b>, selecione o país e o município onde o serviço foi prestado. Depois, no campo <b>Código de Tributação Nacional</b>, digite o código ou o nome da atividade e selecione na lista. <b>O seu código está na caixa verde abaixo</b> (a tela ao lado é só um exemplo, com Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente ao seu serviço.</p>' };
+  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, sug: 'nbs', h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista. <b>O item do seu serviço está na caixa verde abaixo</b> (a tela ao lado é só um exemplo, com Psicologia).</p>' };
   const P_CST = { t: 'IBS/CBS: situação e classificação tributária', tela: 'cst', novo: true, sug: 'cst', h: '<p>Logo abaixo do NBS vêm dois campos: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
-  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, sug: 'indop', h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
+  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, sug: 'indop', h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na caixa verde abaixo. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
   const P_DESCRICAO = { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço/Fornecimento</b> os detalhes da prestação de serviços realizada.</p>' };
   const P_INFOCOMPL = { t: 'Informações complementares', tela: 'infoCompl', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b>, <b>Informações complementares</b> e <b>Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto</b> <b>não</b> devem ser preenchidos. Clique em <b>Avançar</b>.</p>' };
   const P_VALORES = { t: 'Valores do serviço', tela: 'valores', h: '<p>Em <b>Valor da operação/serviço prestado</b>, preencha o valor da nota fiscal. Se deu desconto na própria nota, informe em <b>Desconto incondicionado</b>; ele reduz a base do ISS e do IBS/CBS.</p>' };
@@ -150,7 +150,7 @@
     { t: 'Destinatário do serviço', tela: 'destinatario', h: H_DEST },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: H_INTERM },
     P_LOCAL_CTN,
-    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: H_EXPORT },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', sug: 'exterior', h: H_EXPORT },
     P_NBS, P_CST, P_INDOP, P_DESCRICAO, P_INFOCOMPL, P_VALORES,
     { t: 'Tributação municipal (ISSQN)', tela: 'municipal', h: '<p>Em <b>Há retenção do ISSQN pelo Tomador ou pelo Intermediário?</b>, marque <b>Não</b>. Mantenha "Operação tributável" e "Nenhum" no regime especial, e <b>Não</b> nas demais perguntas. O portal avisa que esses dados não podem ser alterados porque o ISSQN é apurado pelo Simples Nacional.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b>.</div>' },
     P_IBSCBS_CONF, P_AJUSTE,
@@ -171,7 +171,7 @@
     { t: 'Destinatário do serviço', tela: 'destinatario', novo: true, h: H_DEST },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: H_INTERM },
     Object.assign({}, P_LOCAL_CTN, { tela: 'localCtnMei' }),
-    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: H_EXPORT },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', sug: 'exterior', h: H_EXPORT },
     P_NBS, P_CST, P_INDOP,
     { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço/Fornecimento</b> os detalhes da prestação de serviços realizada: o serviço prestado, dados de contrato e demais dados que julgar necessários.</p>' },
     P_INFOCOMPL, P_VALORES,
@@ -196,7 +196,7 @@
     { t: 'Destinatário do serviço', tela: 'destinatario', h: H_DEST },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: H_INTERM },
     P_LOCAL_CTN,
-    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', sug: 'exterior', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
     P_NBS, P_CST, P_INDOP, P_DESCRICAO, P_INFOCOMPL, P_VALORES,
     { t: 'Tributação municipal (ISSQN)', tela: 'municipalLp', h: '<p>Mantenha "Operação tributável" e "Nenhum" no regime especial e marque <b>Não</b> nas três perguntas (exigibilidade suspensa, retenção e benefício municipal). A alíquota e o valor do ISSQN são calculados pelo portal a partir do valor da nota.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b> em "Há retenção do ISSQN pelo Tomador ou pelo Intermediário?".</div>' },
     P_IBSCBS_CONF, P_AJUSTE,

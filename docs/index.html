@@ -727,10 +727,10 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   const P_DATA = { t: 'Data de competência', tela: 'data', h: '<p>Informe a data da prestação do serviço. O portal avisa logo abaixo: o IBS/CBS pode ser preenchido em notas com competência a partir de 01/01/2026 e passa a ser <b>obrigatório</b> nas notas com competência a partir de <b>01/01/2027</b>.</p>' };
   const P_IBS = { t: 'Preencher as informações IBS/CBS?', tela: 'ibs', novo: true };
   const P_EMITENTE_H = '<p>Em "Você irá emitir esta NFS-e como?", marque <b>Prestador/Fornecedor</b> (você é quem presta o serviço). Os dados do emitente são puxados do cadastro: confira o município, o CNPJ e a razão social.</p>';
-  const P_LOCAL_CTN = { t: 'Local da prestação e código de tributação nacional', tela: 'localCtn', h: '<p>Em <b>Local do fornecimento/prestação do serviço</b>, selecione o país e o município onde o serviço foi prestado. Depois, no campo <b>Código de Tributação Nacional</b>, digite a atividade ou o CNAE: o sistema mostra o código a selecionar (no exemplo, 04.16.01 Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente.</p><div class="obs">Não sabe o código? ' + CONSULTA + ': a busca aceita o nome do serviço.</div>' };
-  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, sug: 'nbs', h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista (no exemplo, 123019800 Serviços de psicologia). Para saber o código certo, ' + CONSULTA + ' e copie o item NBS indicado (campo 4).</p>' };
+  const P_LOCAL_CTN = { t: 'Local da prestação e código de tributação nacional', tela: 'localCtn', sug: 'ctn', h: '<p>Em <b>Local do fornecimento/prestação do serviço</b>, selecione o país e o município onde o serviço foi prestado. Depois, no campo <b>Código de Tributação Nacional</b>, digite o código ou o nome da atividade e selecione na lista. <b>O seu código está na caixa verde abaixo</b> (a tela ao lado é só um exemplo, com Psicologia). Se aparecer o campo <b>Código Complementar Municipal</b>, selecione o correspondente ao seu serviço.</p>' };
+  const P_NBS = { t: 'Item da NBS', tela: 'nbs', novo: true, sug: 'nbs', h: '<p>No campo <b>Item da NBS correspondente ao serviço/fornecimento prestado</b>, digite o código ou parte do nome e escolha na lista. <b>O item do seu serviço está na caixa verde abaixo</b> (a tela ao lado é só um exemplo, com Psicologia).</p>' };
   const P_CST = { t: 'IBS/CBS: situação e classificação tributária', tela: 'cst', novo: true, sug: 'cst', h: '<p>Logo abaixo do NBS vêm dois campos: selecione primeiro o <b>Código de Situação Tributária (CST)</b> e depois o <b>Código de Classificação Tributária (cClassTrib)</b> indicados na consulta do seu serviço (campo 6). Os dois precisam combinar. Veja a explicação no <a href="#campo-6">campo 6</a>.</p>' };
-  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, sug: 'indop', h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na consulta (campo 5): ' + CONSULTA + '. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
+  const P_INDOP = { t: 'Código indicador da operação', tela: 'indop', novo: true, sug: 'indop', h: '<p>Para atendimento <b>presencial</b> o indicador costuma ser <b>030101 - Serviço prestado fisicamente sobre a pessoa</b>; se o serviço foi <b>online</b>, use <b>100301 - Demais serviços, em operações onerosas</b>. O indicador certo para o seu serviço está na caixa verde abaixo. Ao selecionar, o portal mostra o <b>Município de incidência do IBS/CBS</b>. Veja a explicação no <a href="#campo-5">campo 5</a>.</p>' };
   const P_DESCRICAO = { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço/Fornecimento</b> os detalhes da prestação de serviços realizada.</p>' };
   const P_INFOCOMPL = { t: 'Informações complementares', tela: 'infoCompl', h: '<p>Os campos <b>Número do documento de responsabilidade técnica</b>, <b>Documento de referência</b>, <b>Informações complementares</b> e <b>Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto</b> <b>não</b> devem ser preenchidos. Clique em <b>Avançar</b>.</p>' };
   const P_VALORES = { t: 'Valores do serviço', tela: 'valores', h: '<p>Em <b>Valor da operação/serviço prestado</b>, preencha o valor da nota fiscal. Se deu desconto na própria nota, informe em <b>Desconto incondicionado</b>; ele reduz a base do ISS e do IBS/CBS.</p>' };
@@ -768,7 +768,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     { t: 'Destinatário do serviço', tela: 'destinatario', h: H_DEST },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: H_INTERM },
     P_LOCAL_CTN,
-    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: H_EXPORT },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', sug: 'exterior', h: H_EXPORT },
     P_NBS, P_CST, P_INDOP, P_DESCRICAO, P_INFOCOMPL, P_VALORES,
     { t: 'Tributação municipal (ISSQN)', tela: 'municipal', h: '<p>Em <b>Há retenção do ISSQN pelo Tomador ou pelo Intermediário?</b>, marque <b>Não</b>. Mantenha "Operação tributável" e "Nenhum" no regime especial, e <b>Não</b> nas demais perguntas. O portal avisa que esses dados não podem ser alterados porque o ISSQN é apurado pelo Simples Nacional.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b>.</div>' },
     P_IBSCBS_CONF, P_AJUSTE,
@@ -789,7 +789,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     { t: 'Destinatário do serviço', tela: 'destinatario', novo: true, h: H_DEST },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: H_INTERM },
     Object.assign({}, P_LOCAL_CTN, { tela: 'localCtnMei' }),
-    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: H_EXPORT },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', sug: 'exterior', h: H_EXPORT },
     P_NBS, P_CST, P_INDOP,
     { t: 'Descrição do serviço', tela: 'descricao', h: '<p>Descreva no campo <b>Descrição do Serviço/Fornecimento</b> os detalhes da prestação de serviços realizada: o serviço prestado, dados de contrato e demais dados que julgar necessários.</p>' },
     P_INFOCOMPL, P_VALORES,
@@ -814,7 +814,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     { t: 'Destinatário do serviço', tela: 'destinatario', h: H_DEST },
     { t: 'Intermediário do serviço', tela: 'intermediario', h: H_INTERM },
     P_LOCAL_CTN,
-    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
+    { t: 'Imunidade, exportação ou não incidência do ISSQN', tela: 'exportacao', sug: 'exterior', h: '<p>Após selecionar o código de serviço, clique em <b>Não</b> para sinalizar que não houve exportação do seu serviço.</p><div class="obs"><b>Caso a sua prestação de serviço seja para o exterior, informe "Sim"</b> e use os códigos de IBS/CBS do bloco vermelho da consulta do serviço. Se o efeito do serviço ocorre no Brasil, continua <b>Não</b>.</div>' },
     P_NBS, P_CST, P_INDOP, P_DESCRICAO, P_INFOCOMPL, P_VALORES,
     { t: 'Tributação municipal (ISSQN)', tela: 'municipalLp', h: '<p>Mantenha "Operação tributável" e "Nenhum" no regime especial e marque <b>Não</b> nas três perguntas (exigibilidade suspensa, retenção e benefício municipal). A alíquota e o valor do ISSQN são calculados pelo portal a partir do valor da nota.</p><div class="obs"><b>Obs.:</b> se houver a necessidade de retenção do ISS pelo tomador, pode-se selecionar a opção <b>Sim</b> em "Há retenção do ISSQN pelo Tomador ou pelo Intermediário?".</div>' },
     P_IBSCBS_CONF, P_AJUSTE,
@@ -1002,15 +1002,37 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const r = red(d);
     return `<div class="opt"><span class="cod">${esc(c)}</span><span class="des"><b>CST ${esc(d.cst)}</b> · ${esc(d.cstDesc)}<small>${esc(d.nome)}</small></span>${copyBtn(c)}<span class="tag">${r ? `<span class="ok">${esc(r)}</span>` : '<span>Alíquota padrão</span>'}<span>${esc(d.fund)}</span></span></div>`;
   }
+  // bloco vermelho: cliente no exterior (exportação de serviço). indicador "adquirente no exterior" + CST 410 / 410004 (art. 8º LC 214)
+  const EXT_MAP = { '100301': '100302', '100101': '100102', '100501': '100502' };
+  function exteriorHtml(s) {
+    const ioBase = s ? [...new Set(s.x.map(x => x.o).filter(Boolean))] : [];
+    const baseExt = ioBase.find(o => EXT_MAP[o]) || '100301';
+    const ioExt = EXT_MAP[baseExt];
+    const ccExt = DATA.cclass['410004'];
+    return `<div class="exterior">
+            <div class="campo-h"><span class="num">Atenção</span><h4>Cliente no exterior: exportação de serviço</h4></div>
+            <p>O que define a exportação não é só o endereço do cliente, e sim <b>onde o serviço produz efeito</b>:</p>
+            <p><b>1) Cliente no exterior e o serviço é usado lá fora</b> (o resultado é aproveitado fora do Brasil): é exportação, não há IBS nem CBS (art. 8º da LC 214/2025). Marque <b>Sim</b> nesta pergunta e use os códigos abaixo nos campos de indicador da operação e de CST/cClassTrib.</p>
+            <p><b>2) Cliente no exterior, mas o serviço produz efeito no Brasil</b> (exemplo: empresa estrangeira contrata serviço sobre imóvel, obra, evento, pessoa ou negócio localizado aqui): <b>não é exportação e não tem isenção</b>. Marque <b>Não</b> e emita a nota como se fosse para cliente do Brasil, com os códigos normais.</p>
+            <span class="lbl">Código indicador da operação</span>
+            <div class="opt"><span class="cod">${esc(ioExt)}</span><span class="des">${esc((DATA.indop[ioExt] || {}).t || 'Operação com adquirente no exterior')}<span class="dica"><b>Quando usar:</b> cliente (adquirente) residente ou domiciliado no exterior.</span></span>${copyBtn(ioExt)}</div>
+            <span class="lbl">CST e cClassTrib</span>
+            <div class="opt"><span class="cod">410004</span><span class="des"><b>CST 410</b> · ${esc(ccExt ? ccExt.cstDesc : 'Imunidade e não incidência')}<small>${esc(ccExt ? ccExt.nome : 'Exportações de bens e serviços')}</small></span>${copyBtn('410004')}<span class="tag"><span class="ok">Sem IBS e sem CBS</span><span>art. 8º LC 214/2025</span></span></div>
+            <p>Os códigos acima valem <b>somente</b> para o caso 1. No caso 2 (efeito no Brasil), siga os códigos normais do serviço. Em dúvida sobre onde o serviço produz efeito, confirme com a Custom antes de emitir.</p>
+          </div>`;
+  }
   // caixa verde dentro do passo do manual com os códigos do serviço escolhido
   function sugHtml(tipo) {
+    if (tipo === 'exterior') return DATA ? exteriorHtml(atual) : '';
+    if (!DATA) return '';
     if (!tipo) return '';
-    if (!atual) return '<div class="sug"><span class="lbl">Código do seu serviço</span><p class="vazio">Escolha o seu serviço no <a href="#escolha-servico">início do manual</a> para ver aqui o código a preencher.</p></div>';
+    if (!atual) return '<div class="sug"><span class="lbl">Código do seu serviço</span><p class="vazio">Escolha o seu serviço no <a href="#escolha-servico">início do manual</a> para ver aqui o código a preencher. A tela ao lado é só um exemplo (Psicologia).</p></div>';
     const c = calcCodigos(atual);
     const lbl = `<span class="lbl">Para o seu serviço<small>${esc(atual.c)} · ${esc(atual.d)}</small></span>`;
     const esperaNbs = '<p class="vazio">Escolha primeiro o item NBS (no passo "Item da NBS" ou no cartão do serviço). O código deste campo muda conforme o item.</p>';
     let corpo = '';
-    if (tipo === 'nbs') corpo = c.nbsList.length ? (c.nbsList.length > 1 ? `<p class="ajuda">A tabela oficial admite ${c.nbsList.length} itens NBS para este serviço. Toque no que descreve melhor o que você fez nesta nota.</p>` : '<p class="ajuda">Digite o código no campo "Item da NBS" e selecione na lista.</p>') + `<div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz item NBS para este código. Fale com a Custom antes de emitir.</div>';
+    if (tipo === 'ctn') corpo = `<p class="ajuda">Digite o código ou o nome no campo <b>Código de Tributação Nacional</b> e selecione na lista.</p><div class="resp"><div class="opt"><span class="cod">${esc(atual.c)}</span><span class="des">${esc(atual.d)}<small>${esc(DATA.grupos[atual.item] || '')}</small></span>${copyBtn(atual.c)}</div></div>`;
+    else if (tipo === 'nbs') corpo = c.nbsList.length ? (c.nbsList.length > 1 ? `<p class="ajuda">A tabela oficial admite ${c.nbsList.length} itens NBS para este serviço. Toque no que descreve melhor o que você fez nesta nota.</p>` : '<p class="ajuda">Digite o código no campo "Item da NBS" e selecione na lista.</p>') + `<div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz item NBS para este código. Fale com a Custom antes de emitir.</div>';
     else if (tipo === 'indop') corpo = c.aguardando ? esperaNbs : (c.ioList.length ? `<p class="ajuda">${c.ioList.length > 1 ? 'Há mais de um indicador possível. A diferença é onde o serviço foi feito; veja em cada opção quando usar.' : 'Selecione este código na lista "Código indicador da operação".'}</p><div class="resp">${c.ioList.map(o => optIo(o, c)).join('')}</div>` : '<div class="note warn">A tabela oficial não traz indicador de operação para este código. Fale com a Custom antes de emitir.</div>');
     else if (tipo === 'cst') corpo = c.aguardando ? esperaNbs : (c.ccList.length ? (c.ccList.length === 1 ? `<p class="ajuda">Selecione o CST <b>${esc((DATA.cclass[c.ccList[0]] || {}).cst || c.ccList[0].slice(0, 3))}</b> e depois o cClassTrib <b>${esc(c.ccList[0])}</b>.</p><div class="resp">${optCc(c.ccList[0])}</div>` : `<p class="ajuda">A tabela oficial admite mais de uma classificação. Use a regra geral, salvo se a sua operação se enquadrar exatamente na hipótese com redução. Em dúvida, confirme com a Custom.</p>${c.ccGeral.length ? `<p class="eyebrow">Regra geral</p><div class="resp">${c.ccGeral.map(optCc).join('')}</div>` : ''}${c.ccOutros.length ? `<p class="eyebrow">Somente se a operação se enquadrar</p><div class="resp">${c.ccOutros.map(optCc).join('')}</div>` : ''}`) : '<div class="note warn">A tabela oficial não traz classificação para este código. Fale com a Custom antes de emitir.</div>');
     return `<div class="sug">${lbl}${corpo}</div>`;
@@ -1075,25 +1097,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
       ccBody = (ccGeral.length ? `<p class="eyebrow">Regra geral</p>${ccGeral.map(ccHtml).join('')}` : '') + (ccOutros.length ? `<p class="eyebrow" style="margin-top:.5rem">Somente se a operação se enquadrar</p>${ccOutros.map(ccHtml).join('')}` : '');
     }
 
-    // Cliente no exterior (exportação de serviço): indicador "adquirente no exterior" (Anexo VIII, regra de operações com exterior) + CST 410 / 410004 (art. 8º LC 214)
-    const EXT_MAP = { '100301': '100302', '100101': '100102', '100501': '100502' };
-    // Sem NBS escolhido, procura o indicador em todas as linhas do serviço para o bloco vermelho aparecer sempre
-    const ioBase = aguardando ? [...new Set(s.x.map(x => x.o).filter(Boolean))] : ioList;
-    const baseExt = ioBase.find(o => EXT_MAP[o]) || '100301';
-    const ioExt = EXT_MAP[baseExt];
-    const ccExt = DATA.cclass['410004'];
-    const extHtml = `
-          <div class="exterior">
-            <div class="campo-h"><span class="num">Atenção</span><h4>Cliente no exterior: exportação de serviço</h4></div>
-            <p>O que define a exportação não é só o endereço do cliente, e sim <b>onde o serviço produz efeito</b>:</p>
-            <p><b>1) Cliente no exterior e o serviço é usado lá fora</b> (o resultado é aproveitado fora do Brasil): é exportação, não há IBS nem CBS (art. 8º da LC 214/2025). Use os códigos abaixo nos campos 5 e 6.</p>
-            <p><b>2) Cliente no exterior, mas o serviço produz efeito no Brasil</b> (exemplo: empresa estrangeira contrata serviço sobre imóvel, obra, evento, pessoa ou negócio localizado aqui): <b>não é exportação e não tem isenção</b>. Emita a nota como se fosse para cliente do Brasil, com os códigos normais mostrados acima.</p>
-            <span class="lbl">Campo 5 · Código indicador da operação</span>
-            <div class="opt"><span class="cod">${esc(ioExt)}</span><span class="des">${esc((DATA.indop[ioExt] || {}).t || 'Operação com adquirente no exterior')}<span class="dica"><b>Quando usar:</b> cliente (adquirente) residente ou domiciliado no exterior.</span></span>${copyBtn(ioExt)}</div>
-            <span class="lbl">Campo 6 · CST e cClassTrib</span>
-            <div class="opt"><span class="cod">410004</span><span class="des"><b>CST 410</b> · ${esc(ccExt ? ccExt.cstDesc : 'Imunidade e não incidência')}<small>${esc(ccExt ? ccExt.nome : 'Exportações de bens e serviços')}</small></span>${copyBtn('410004')}<span class="tag"><span class="ok">Sem IBS e sem CBS</span><span>art. 8º LC 214/2025</span></span></div>
-            <p>Os códigos acima valem <b>somente</b> para o caso 1. No caso 2 (efeito no Brasil), siga os códigos normais do serviço. Em dúvida sobre onde o serviço produz efeito, confirme com a Custom antes de emitir.</p>
-          </div>`;
+    const extHtml = exteriorHtml(s);
     $('#detalhe').innerHTML = `
       <div class="card">
         <div class="card-head">
@@ -1140,6 +1144,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   renderEstatico();
   fetch('data.json').then(r => r.json()).then(d => {
     DATA = d; montarIndice();
+    renderManual();
     const v = d.versoes || {};
     $('#meta-versao').textContent = 'Tabelas oficiais: CST e cClassTrib (Portal DF-e, out/2026) · NBS 2.0 (Anexo B NFS-e, jan/2026) · Correlação LC 116 × NBS × cClassTrib (Anexo VIII NFS-e v1.02, out/2026).';
     abrirDoHash();
