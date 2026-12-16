@@ -170,6 +170,8 @@ section + section { border-top: 1px solid var(--line); }
 /* escolha do serviço no início do manual */
 .escolha { display: grid; gap: .6rem; margin-bottom: 1.75rem; padding: 1rem 1.1rem 1.2rem; border: 2px solid var(--sec); border-radius: 12px; background: var(--bg); }
 .escolha > .lbl { font-weight: 600; color: var(--fg); }
+.escolha > .hint { color: var(--fg-2); font-size: .95rem; background: var(--sec-soft); border-radius: 8px; padding: .5rem .75rem; }
+.chip[hidden], .escolha > .hint[hidden] { display: none; }
 .escolha .results { margin-top: .25rem; }
 .escolha .card-serv { display: grid; gap: .6rem; margin-top: .5rem; padding-top: .75rem; border-top: 1px solid var(--line); }
 .escolha .card-serv .cab { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; }
@@ -381,6 +383,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     </div>
     <div class="escolha" id="escolha-servico">
       <p class="lbl">Qual é o seu serviço? Digite o nome ou o código de tributação nacional que já usa na nota:</p>
+      <p class="hint" id="mei-aviso" hidden>MEI: aparecem só as atividades permitidas ao MEI (ocupações do Anexo XI da Resolução CGSN 140/2018 que pagam ISS). Você pode buscar também pelo nome da sua ocupação, como "cabeleireiro" ou "professor particular".</p>
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="busca-manual" placeholder="Ex.: psicologia, contabilidade, desenvolvimento de software, 17.19.01" autocomplete="off" aria-label="Buscar o seu serviço">
@@ -925,6 +928,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const p1 = $('#passo1-regime');
     if (p1) p1.innerHTML = `<b>${esc(t.nome)}:</b> ` + t.preencher;
     if (atual) renderDetalhe(atual);
+    filtrarSugestoes(); renderEscolha();
     renderManual();
   }
   // aba do menu acesa conforme a seção visível
@@ -956,8 +960,19 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   function montarIndice() {
     idx = DATA.servicos.map(s => {
       const nbsTxt = (s.nbs || []).map(n => DATA.nbs[n] || '').join(' ');
-      return { s, k: norm(s.c + ' ' + s.c.replace(/\./g, '') + ' ' + s.d + ' ' + (s.subDesc || '') + ' ' + (DATA.grupos[s.item] || '') + ' ' + nbsTxt) };
+      return { s, k: norm(s.c + ' ' + s.c.replace(/\./g, '') + ' ' + s.d + ' ' + (s.subDesc || '') + ' ' + (DATA.grupos[s.item] || '') + ' ' + nbsTxt + ' ' + meiOcup(s).join(' ')) };
     });
+  }
+  // MEI: só as atividades do Anexo XI da Res. CGSN 140/2018 que pagam ISS (DATA.mei.porSubitem, por subitem da LC 116)
+  function meiOcup(s) { return (DATA && DATA.mei && s && DATA.mei.porSubitem[s.sub]) || []; }
+  function meiOk(s) { return regime !== 'mei' || !DATA || !DATA.mei || meiOcup(s).length > 0; }
+  function filtrarSugestoes() {
+    if (!DATA) return;
+    document.querySelectorAll('#sugest .chip[data-cod], #sugest-manual .chip[data-cod]').forEach(b => { b.hidden = !meiOk(DATA.servicos.find(x => x.c === b.dataset.cod)); });
+    const av = $('#mei-aviso'); if (av) av.hidden = !(regime === 'mei' && DATA.mei);
+    for (const [inp, res, pick] of [['#busca', '#results', c => abrir(c, true)], ['#busca-manual', '#results-manual', escolherServico]]) {
+      const v = $(inp).value; if ($(res).innerHTML && v) renderResultados(buscar(v), v, $(res), pick);
+    }
   }
   function buscar(q) {
     q = norm(q).trim();
@@ -966,6 +981,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const isCod = /^[\d.]+$/.test(q);
     const out = [];
     for (const e of idx) {
+      if (!meiOk(e.s)) continue;
       let score = 0;
       if (isCod) {
         const c = e.s.c, cn = c.replace(/\./g, '');
@@ -987,9 +1003,10 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   }
   function renderResultados(lista, q, r = $('#results'), pick = c => abrir(c, true)) {
     if (!q || norm(q).trim().length < 2) { r.innerHTML = ''; return; }
-    if (!lista.length) { r.innerHTML = '<p class="hint">Nenhum serviço encontrado com esse termo. Tente outra palavra (ex.: "consultoria", "manutenção") ou o código de tributação nacional.</p>'; return; }
-    r.innerHTML = `<p class="hint">${lista.length} resultado${lista.length > 1 ? 's' : ''}. Clique no seu serviço:</p>` + lista.map(s => `
-      <button type="button" class="rs" data-cod="${esc(s.c)}"><span class="code">${esc(s.c)}</span><span>${esc(s.d)}</span><span class="grp">${esc(DATA.grupos[s.item] || '')}</span></button>`).join('');
+    const mei = regime === 'mei' && DATA.mei;
+    if (!lista.length) { r.innerHTML = mei ? '<p class="hint">Nenhuma atividade permitida ao MEI com esse termo. Tente outra palavra ou o nome da sua ocupação (ex.: "cabeleireiro", "professor particular"). Se a sua atividade não está na lista de ocupações do MEI, fale com a Custom antes de emitir.</p>' : '<p class="hint">Nenhum serviço encontrado com esse termo. Tente outra palavra (ex.: "consultoria", "manutenção") ou o código de tributação nacional.</p>'; return; }
+    r.innerHTML = `<p class="hint">${lista.length} resultado${lista.length > 1 ? 's' : ''}${mei ? ' entre as atividades permitidas ao MEI' : ''}. Clique no seu serviço:</p>` + lista.map(s => `
+      <button type="button" class="rs" data-cod="${esc(s.c)}"><span class="code">${esc(s.c)}</span><span>${esc(s.d)}</span><span class="grp">${mei ? 'Ocupação do MEI: ' + esc(meiOcup(s).slice(0, 3).join(' · ').toLowerCase()) + (meiOcup(s).length > 3 ? ' e outras' : '') : esc(DATA.grupos[s.item] || '')}</span></button>`).join('');
     r.querySelectorAll('.rs').forEach(b => b.addEventListener('click', () => pick(b.dataset.cod)));
   }
   let timer = null;
@@ -1021,7 +1038,8 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     if (!atual) { el.innerHTML = ''; return; }
     const c = calcCodigos(atual);
     const nbs = c.nbsList.length > 1 ? `<p class="ajuda">Este serviço admite ${c.nbsList.length} itens NBS. Toque no que descreve o que você fez nesta nota: os códigos dos passos seguintes mudam conforme o item.</p><div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '';
-    el.innerHTML = `<div class="card-serv"><div class="cab"><span class="code">${esc(atual.c)}</span><b>${esc(atual.d)}</b><button type="button" class="trocar" id="trocar-serv">Trocar serviço</button></div>${nbs}<p class="ajuda">Os códigos deste serviço aparecem nos passos destacados em verde, prontos para copiar. Cliente no exterior? Veja a <a href="#detalhe">consulta detalhada</a>.</p></div>`;
+    const avisoMei = regime === 'mei' && DATA && DATA.mei ? (meiOk(atual) ? `<p class="ajuda">Ocupação do MEI: <b>${esc(meiOcup(atual).join(' · ').toLowerCase())}</b>.</p>` : '<div class="note warn">Esta atividade <b>não está na lista de ocupações permitidas ao MEI</b> (Anexo XI da Resolução CGSN 140/2018). Fale com a Custom antes de emitir.</div>') : '';
+    el.innerHTML = `<div class="card-serv"><div class="cab"><span class="code">${esc(atual.c)}</span><b>${esc(atual.d)}</b><button type="button" class="trocar" id="trocar-serv">Trocar serviço</button></div>${avisoMei}${nbs}<p class="ajuda">Os códigos deste serviço aparecem nos passos destacados em verde, prontos para copiar. Cliente no exterior? Veja a <a href="#detalhe">consulta detalhada</a>.</p></div>`;
     $('#trocar-serv').addEventListener('click', () => { atual = null; nbsSel = null; $('#busca-manual').value = ''; renderEscolha(); renderManual(); $('#busca-manual').focus(); });
     ligarNbs(el);
   }
@@ -1199,7 +1217,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
   renderEstatico();
   fetch('data.json').then(r => r.json()).then(d => {
     DATA = d; montarIndice();
-    renderManual();
+    filtrarSugestoes(); renderManual();
     const v = d.versoes || {};
     $('#meta-versao').textContent = 'Tabelas oficiais: CST e cClassTrib (Portal DF-e, out/2026) · NBS 2.0 (Anexo B NFS-e, jan/2026) · Correlação LC 116 × NBS × cClassTrib (Anexo VIII NFS-e v1.02, out/2026).';
     abrirDoHash();

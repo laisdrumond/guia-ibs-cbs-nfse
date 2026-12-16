@@ -1,0 +1,2238 @@
+{
+  "fonte": "Anexo XI da Resolução CGSN nº 140, de 22 de maio de 2018 (Ocupações Permitidas ao MEI - Tabelas A e B), PDF oficial publicado pela Receita Federal no Portal do Simples Nacional: https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Anexo_XI.pdf (arquivo gerado em 16/10/2025, publicado no servidor em 06/03/2026; consultado em 16/12/2026). Linhas da Tabela B marcadas com \"tabela\": \"B\".",
+  "fonteCorrelacao": "Fonte \"oficial\": Anexo Único da Resolução SMF nº 2, de 15/04/2019, do Município de Cuiabá/MT (DOM-Cuiabá de 23/05/2019), tabela de correspondência entre itens da lista da LC 116/2003 e códigos CNAE (texto obtido em https://www.legisweb.com.br/legislacao/?id=377948). A marca \"oficial\" significa que todos os subitens indicados constam dessa tabela para a CNAE (quando a tabela lista vários subitens, foram mantidos só os que cabem na ocupação). Fonte \"interpretacao\": enquadramento pelo texto da lista anexa à LC 116/2003 (com as alterações das LC 157/2016 e 183/2021), usado quando a CNAE não consta da tabela de Cuiabá ou quando o subitem oficial não descreve o serviço da ocupação. O enquadramento final depende da lei do município do prestador.",
+  "atividades": [
+    {
+      "ocupacao": "ACABADOR(A) DE CALÇADOS INDEPENDENTE",
+      "cnae": "1531-9/02",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "ADESTRADOR(A) DE ANIMAIS INDEPENDENTE",
+      "cnae": "9609-2/07",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ADESTRADOR(A) DE CÃES DE GUARDA INDEPENDENTE",
+      "cnae": "8011-1/02",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "AGENTE DE CORREIO FRANQUEADO E PERMISSIONÁRIO INDEPENDENTE",
+      "cnae": "5310-5/02",
+      "icms": true,
+      "subitens": [
+        "26.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "AGENTE DE VIAGENS INDEPENDENTE",
+      "cnae": "7911-2/00",
+      "icms": false,
+      "subitens": [
+        "09.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "AGENTE FUNERÁRIO INDEPENDENTE",
+      "cnae": "9603-3/04",
+      "icms": false,
+      "subitens": [
+        "25.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "AGENTE MATRIMONIAL INDEPENDENTE",
+      "cnae": "9609-2/02",
+      "icms": false,
+      "subitens": [
+        "17.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ALFAIATE INDEPENDENTE",
+      "cnae": "1412-6/02",
+      "icms": false,
+      "subitens": [
+        "14.09"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "AMOLADOR(A) DE ARTIGOS DE CUTELARIA INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ANIMADOR(A) DE FESTAS INDEPENDENTE",
+      "cnae": "9329-8/99",
+      "icms": false,
+      "subitens": [
+        "12.17"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "APICULTOR(A) INDEPENDENTE",
+      "cnae": "0159-8/01",
+      "icms": true,
+      "subitens": [],
+      "fonte": "interpretacao",
+      "observacao": "Apicultura não corresponde a nenhum subitem da lista da LC 116/2003; o ISS=S do Anexo XI não indica qual serviço seria tributado."
+    },
+    {
+      "ocupacao": "APURADOR(A), COLETOR(A) E FORNECEDOR(A) DE RECORTES DE MATÉRIAS PUBLICADAS EM JORNAIS E REVISTAS INDEPENDENTE",
+      "cnae": "6399-2/00",
+      "icms": false,
+      "subitens": [
+        "17.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ARMADOR(A) DE FERRAGENS NA CONSTRUÇÃO CIVIL INDEPENDENTE",
+      "cnae": "2599-3/01",
+      "icms": false,
+      "subitens": [
+        "07.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ARTESÃO(Ã) EM LOUÇAS, VIDRO E CRISTAL INDEPENDENTE",
+      "cnae": "2399-1/01",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ARTESÃO(Ã) EM MÁRMORE, GRANITO, ARDÓSIA E OUTRAS PEDRAS INDEPENDENTE",
+      "cnae": "2391-5/03",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ASTRÓLOGO(A) INDEPENDENTE",
+      "cnae": "9609-2/99",
+      "icms": false,
+      "subitens": [
+        "17.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "AZULEJISTA INDEPENDENTE",
+      "cnae": "4330-4/05",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "BANHISTA DE ANIMAIS DOMÉSTICOS INDEPENDENTE",
+      "cnae": "9609-2/08",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "BARBEIRO INDEPENDENTE",
+      "cnae": "9602-5/01",
+      "icms": false,
+      "subitens": [
+        "06.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "BARQUEIRO(A) INDEPENDENTE",
+      "cnae": "5099-8/99",
+      "icms": true,
+      "subitens": [
+        "16.01",
+        "16.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "BIKEBOY (CICLISTA MENSAGEIRO) INDEPENDENTE",
+      "cnae": "5320-2/02",
+      "icms": false,
+      "subitens": [
+        "26.01",
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "BIKE PROPAGANDISTA INDEPENDENTE",
+      "cnae": "7319-0/99",
+      "icms": false,
+      "subitens": [
+        "17.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "BOMBEIRO(A) HIDRÁULICO INDEPENDENTE",
+      "cnae": "4322-3/01",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "BORDADEIRO(A) INDEPENDENTE",
+      "cnae": "1340-5/99",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "BORRACHEIRO(A) INDEPENDENTE",
+      "cnae": "4520-0/06",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "CABELEIREIRO(A) INDEPENDENTE",
+      "cnae": "9602-5/01",
+      "icms": false,
+      "subitens": [
+        "06.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CALAFETADOR(A) INDEPENDENTE",
+      "cnae": "4330-4/05",
+      "icms": false,
+      "subitens": [
+        "07.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CALHEIRO (A) INDEPENDENTE",
+      "cnae": "4399-1/99",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CANTOR(A)/MÚSICO(A) INDEPENDENTE",
+      "cnae": "9001-9/02",
+      "icms": false,
+      "subitens": [
+        "12.12",
+        "12.07"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CAPOTEIRO(A) INDEPENDENTE",
+      "cnae": "4520-0/08",
+      "icms": false,
+      "subitens": [
+        "14.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CARPINTEIRO(A) INSTALADOR(A) INDEPENDENTE",
+      "cnae": "4330-4/02",
+      "icms": false,
+      "subitens": [
+        "14.13",
+        "07.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CARREGADOR (VEÍCULOS INDEPENDENTE",
+      "cnae": "5212-5/00",
+      "icms": false,
+      "subitens": [
+        "11.04"
+      ],
+      "fonte": "oficial",
+      "observacao": "Texto truncado no PDF oficial; no Portal do Empreendedor (gov.br) aparece como \"CARREGADOR (VEÍCULOS INDEPENDENTE DE TRANSPORTES TERRESTRES)\"."
+    },
+    {
+      "ocupacao": "CARREGADOR DE MALAS INDEPENDENTE",
+      "cnae": "9609-2/99",
+      "icms": false,
+      "subitens": [
+        "11.04"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "CARROCEIRO - COLETA DE ENTULHOS E RESÍDUOS INDEPENDENTE",
+      "cnae": "3811-4/00",
+      "icms": false,
+      "subitens": [
+        "07.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CARROCEIRO - TRANSPORTE DE CARGA INDEPENDENTE",
+      "cnae": "4930-2/01",
+      "icms": false,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CARROCEIRO - TRANSPORTE DE MUDANÇA INDEPENDENTE",
+      "cnae": "4930-2/04",
+      "icms": true,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CARTAZISTA, PINTOR DE INDEPENDENTE",
+      "cnae": "8299-7/99",
+      "icms": false,
+      "subitens": [
+        "24.01"
+      ],
+      "fonte": "oficial",
+      "observacao": "Texto truncado no PDF oficial; no Portal do Empreendedor (gov.br) aparece como \"CARTAZISTA, PINTOR DE INDEPENDENTE FAIXAS PUBLICITÁRIAS E DE LETRAS\"."
+    },
+    {
+      "ocupacao": "CERQUEIRO(A) INDEPENDENTE",
+      "cnae": "4399-1/99",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CHAVEIRO(A) INDEPENDENTE",
+      "cnae": "9529-1/02",
+      "icms": false,
+      "subitens": [
+        "24.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CHURRASQUEIRO(A) EM DOMICÍLIO INDEPENDENTE",
+      "cnae": "5620-1/02",
+      "icms": true,
+      "subitens": [
+        "17.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CLICHERISTA INDEPENDENTE",
+      "cnae": "1821-1/00",
+      "icms": false,
+      "subitens": [
+        "13.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "COBRADOR(A) DE DÍVIDAS INDEPENDENTE",
+      "cnae": "8291-1/00",
+      "icms": false,
+      "subitens": [
+        "17.22"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "COLETOR DE RESÍDUOS NÃO-PERIGOSOS INDEPENDENTE",
+      "cnae": "3811-4/00",
+      "icms": false,
+      "subitens": [
+        "07.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "COLOCADOR(A) DE PIERCING INDEPENDENTE",
+      "cnae": "9609-2/06",
+      "icms": false,
+      "subitens": [
+        "06.06"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "COLOCADOR(A) DE REVESTIMENTOS INDEPENDENTE",
+      "cnae": "4330-4/05",
+      "icms": false,
+      "subitens": [
+        "07.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "COSTUREIRO(A) DE ROUPAS, EXCETO SOB MEDIDA, INDEPENDENTE",
+      "cnae": "1412-6/01",
+      "icms": true,
+      "subitens": [
+        "14.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "COSTUREIRO(A) DE ROUPAS SOB MEDIDA INDEPENDENTE",
+      "cnae": "1412-6/02",
+      "icms": false,
+      "subitens": [
+        "14.09"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "CUIDADOR(A) DE ANIMAIS (PET SITTER) INDEPENDENTE",
+      "cnae": "9609-2/08",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CUIDADOR(A) DE IDOSOS E ENFERMOS INDEPENDENTE",
+      "cnae": "8712-3/00",
+      "icms": false,
+      "subitens": [
+        "04.21"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "CUSTOMIZADOR(A) DE ROUPAS INDEPENDENTE",
+      "cnae": "1340-5/99",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "DEPILADOR(A) INDEPENDENTE",
+      "cnae": "9602-5/02",
+      "icms": false,
+      "subitens": [
+        "06.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "DIARISTA INDEPENDENTE",
+      "cnae": "9700-5/00",
+      "icms": false,
+      "subitens": [
+        "07.10"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "DIGITADOR(A) INDEPENDENTE",
+      "cnae": "8219-9/99",
+      "icms": false,
+      "subitens": [
+        "17.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "DISC JOCKEY (DJ) OU VIDEO JOCKEY (VJ) INDEPENDENTE",
+      "cnae": "9001-9/06",
+      "icms": false,
+      "subitens": [
+        "12.14"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "DISTRIBUIDOR(A) DE ÁGUA POTÁVEL EM CAMINHÃO PIPA INDEPENDENTE",
+      "cnae": "3600-6/02",
+      "icms": true,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "DUBLADOR(A) INDEPENDENTE",
+      "cnae": "5912-0/01",
+      "icms": false,
+      "subitens": [
+        "13.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "EDITOR(A) DE JORNAIS DIÁRIOS INDEPENDENTE",
+      "cnae": "5812-3/01",
+      "icms": false,
+      "subitens": [
+        "17.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "EDITOR(A) DE JORNAIS NÃO DIÁRIOS INDEPENDENTE",
+      "cnae": "5812-3/02",
+      "icms": false,
+      "subitens": [
+        "17.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "EDITOR(A) DE LISTA DE DADOS E DE OUTRAS INFORMAÇÕES INDEPENDENTE",
+      "cnae": "5819-1/00",
+      "icms": false,
+      "subitens": [
+        "17.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "EDITOR(A) DE LIVROS INDEPENDENTE",
+      "cnae": "5811-5/00",
+      "icms": false,
+      "subitens": [
+        "17.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "EDITOR(A) DE REVISTAS INDEPENDENTE",
+      "cnae": "5813-1/00",
+      "icms": false,
+      "subitens": [
+        "17.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "EDITOR(A) DE VÍDEO INDEPENDENTE",
+      "cnae": "5912-0/99",
+      "icms": false,
+      "subitens": [
+        "13.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ELETRICISTA DE AUTOMÓVEIS INDEPENDENTE",
+      "cnae": "4520-0/03",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ELETRICISTA EM RESIDÊNCIAS E ESTABELECIMENTOS COMERCIAIS INDEPENDENTE",
+      "cnae": "4321-5/00",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05",
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ENCADERNADOR(A)/PLASTIFICADOR(A) INDEPENDENTE",
+      "cnae": "1822-9/01",
+      "icms": false,
+      "subitens": [
+        "14.08",
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "ENCANADOR INDEPENDENTE",
+      "cnae": "4322-3/01",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ENGRAXATE INDEPENDENTE",
+      "cnae": "9609-2/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ENTREGADOR DE MALOTES INDEPENDENTE",
+      "cnae": "5320-2/01",
+      "icms": true,
+      "subitens": [
+        "26.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ENVASADOR(A) E EMPACOTADOR(A) INDEPENDENTE",
+      "cnae": "8292-0/00",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ESTAMPADOR(A) DE PEÇAS DO VESTUÁRIO INDEPENDENTE",
+      "cnae": "1340-5/01",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "ESTETICISTA DE ANIMAIS DOMÉSTICOS INDEPENDENTE",
+      "cnae": "9609-2/08",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ESTETICISTA INDEPENDENTE",
+      "cnae": "9602-5/02",
+      "icms": false,
+      "subitens": [
+        "06.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ESTOFADOR(A) INDEPENDENTE",
+      "cnae": "9529-1/05",
+      "icms": false,
+      "subitens": [
+        "14.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FABRICANTE DE ARTEFATOS ESTAMPADOS DE METAL, SOB ENCOMENDA OU NÃO, INDEPENDENTE",
+      "cnae": "2532-2/01",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "FABRICANTE DE ESQUADRIAS METÁLICAS, SOB ENCOMENDA OU NÃO, INDEPENDENTE",
+      "cnae": "2512-8/00",
+      "icms": true,
+      "subitens": [
+        "14.13"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FABRICANTE DE LETREIROS, PLACAS E PAINÉIS NÃO LUMINOSOS, SOB ENCOMENDA OU NÃO, INDEPENDENTE",
+      "cnae": "3299-0/03",
+      "icms": true,
+      "subitens": [
+        "24.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FABRICANTE DE PARTES DE PEÇAS DO VESTUÁRIO - FACÇÃO INDEPENDENTE",
+      "cnae": "1412-6/03",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "FABRICANTE DE PARTES DE ROUPAS ÍNTIMAS - FACÇÃO INDEPENDENTE",
+      "cnae": "1411-8/02",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "FABRICANTE DE PARTES DE ROUPAS PROFISSIONAIS - FACÇÃO INDEPENDENTE",
+      "cnae": "1413-4/03",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "FABRICANTE DE PARTES PARA CALÇADOS INDEPENDENTE",
+      "cnae": "1540-8/00",
+      "icms": true,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "FILMADOR(A) INDEPENDENTE",
+      "cnae": "7420-0/04",
+      "icms": false,
+      "subitens": [
+        "13.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FOSSEIRO (LIMPADOR DE FOSSA) INDEPENDENTE",
+      "cnae": "3702-9/00",
+      "icms": false,
+      "subitens": [
+        "07.09",
+        "07.10"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FOTOCOPIADOR(A) INDEPENDENTE",
+      "cnae": "8219-9/01",
+      "icms": false,
+      "subitens": [
+        "13.04"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FOTÓGRAFO(A) INDEPENDENTE",
+      "cnae": "7420-0/01",
+      "icms": false,
+      "subitens": [
+        "13.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FOTÓGRAFO(A) AÉREO INDEPENDENTE",
+      "cnae": "7420-0/02",
+      "icms": false,
+      "subitens": [
+        "13.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FOTÓGRAFO(A) SUBMARINO INDEPENDENTE",
+      "cnae": "7420-0/02",
+      "icms": false,
+      "subitens": [
+        "13.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "FUNILEIRO/LANTERNEIRO INDEPENDENTE",
+      "cnae": "4520-0/02",
+      "icms": false,
+      "subitens": [
+        "14.12"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "GALVANIZADOR(A) INDEPENDENTE",
+      "cnae": "2539-0/02",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "GESSEIRO(A) INDEPENDENTE",
+      "cnae": "4330-4/03",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "GRAVADOR(A) DE CARIMBOS INDEPENDENTE",
+      "cnae": "8299-7/03",
+      "icms": false,
+      "subitens": [
+        "24.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "GUARDADOR(A) DE MÓVEIS INDEPENDENTE",
+      "cnae": "5211-7/02",
+      "icms": false,
+      "subitens": [
+        "11.04"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "GUIA DE TURISMO INDEPENDENTE",
+      "cnae": "7912-1/00",
+      "icms": false,
+      "subitens": [
+        "09.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "GUINCHEIRO INDEPENDENTE (REBOQUE DE VEÍCULOS)",
+      "cnae": "5229-0/02",
+      "icms": true,
+      "subitens": [
+        "14.14"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "HUMORISTA E CONTADOR DE HISTÓRIAS INDEPENDENTE",
+      "cnae": "9001-9/01",
+      "icms": false,
+      "subitens": [
+        "12.01",
+        "12.07"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE ANTENAS DE TV INDEPENDENTE",
+      "cnae": "4321-5/00",
+      "icms": false,
+      "subitens": [
+        "14.06",
+        "14.01"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE EQUIPAMENTOS DE SEGURANÇA DOMICILIAR E EMPRESARIAL, SEM PRESTAÇÃO DE SERVIÇOS DE VIGILÂNCIA E SEGURANÇA INDEPENDENTE",
+      "cnae": "4321-5/00",
+      "icms": false,
+      "subitens": [
+        "14.06",
+        "14.01"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE EQUIPAMENTOS PARA ORIENTAÇÃO À NAVEGAÇÃO MARÍTIMA, FLUVIAL E LACUSTRE INDEPENDENTE",
+      "cnae": "4329-1/02",
+      "icms": false,
+      "subitens": [
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE ISOLANTES ACÚSTICOS E DE VIBRAÇÃO INDEPENDENTE",
+      "cnae": "4329-1/05",
+      "icms": false,
+      "subitens": [
+        "07.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE ISOLANTES TÉRMICOS INDEPENDENTE",
+      "cnae": "4329-1/05",
+      "icms": false,
+      "subitens": [
+        "07.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE MÁQUINAS E EQUIPAMENTOS INDUSTRIAIS INDEPENDENTE",
+      "cnae": "3321-0/00",
+      "icms": false,
+      "subitens": [
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE PAINÉIS PUBLICITÁRIOS INDEPENDENTE",
+      "cnae": "4329-1/01",
+      "icms": false,
+      "subitens": [
+        "24.01",
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE REDE DE COMPUTADORES INDEPENDENTE",
+      "cnae": "6190-6/99",
+      "icms": false,
+      "subitens": [
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) DE SISTEMA DE PREVENÇÃO CONTRA INCÊNDIO INDEPENDENTE",
+      "cnae": "4322-3/03",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) E REPARADOR (A) DE ACESSÓRIOS AUTOMOTIVOS INDEPENDENTE",
+      "cnae": "4520-0/07",
+      "icms": false,
+      "subitens": [
+        "14.06",
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) E REPARADOR(A) DE ELEVADORES, ESCADAS E ESTEIRAS ROLANTES INDEPENDENTE",
+      "cnae": "4329-1/03",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) E REPARADOR DE COFRES, TRANCAS E TRAVAS DE SEGURANÇA INDEPENDENTE",
+      "cnae": "8020-0/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.06"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "INSTALADOR(A) E REPARADOR(A) DE SISTEMAS CENTRAIS DE AR CONDICIONADO, DE VENTILAÇÃO E REFRIGERAÇÃO INDEPENDENTE",
+      "cnae": "4322-3/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE ARTE E CULTURA EM GERAL INDEPENDENTE",
+      "cnae": "8592-9/99",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE ARTES CÊNICAS INDEPENDENTE",
+      "cnae": "8592-9/02",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE CURSOS GERENCIAIS INDEPENDENTE",
+      "cnae": "8599-6/04",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE CURSOS PREPARATÓRIOS INDEPENDENTE",
+      "cnae": "8599-6/05",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE IDIOMAS INDEPENDENTE",
+      "cnae": "8593-7/00",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE INFORMÁTICA INDEPENDENTE",
+      "cnae": "8599-6/03",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "INSTRUTOR(A) DE MÚSICA INDEPENDENTE",
+      "cnae": "8592-9/03",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "JARDINEIRO(A) INDEPENDENTE",
+      "cnae": "8130-3/00",
+      "icms": false,
+      "subitens": [
+        "07.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LAPIDADOR(A) INDEPENDENTE",
+      "cnae": "3211-6/01",
+      "icms": true,
+      "subitens": [
+        "39.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LAVADEIRO(A) DE ROUPAS INDEPENDENTE",
+      "cnae": "9601-7/01",
+      "icms": false,
+      "subitens": [
+        "14.10"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LAVADEIRO(A) DE ROUPAS PROFISSIONAIS INDEPENDENTE",
+      "cnae": "9601-7/03",
+      "icms": false,
+      "subitens": [
+        "14.10"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LAVADOR(A) E POLIDOR DE CARRO INDEPENDENTE",
+      "cnae": "4520-0/05",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LAVADOR(A) DE ESTOFADO E SOFÁ INDEPENDENTE",
+      "cnae": "9609-2/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LOCADOR DE ANDAIMES INDEPENDENTE",
+      "cnae": "7732-2/02",
+      "icms": false,
+      "subitens": [
+        "03.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LOCADOR(A) DE PALCOS, COBERTURAS E OUTRAS ESTRUTURAS DE USO TEMPORÁRIO, EXCETO ANDAIMES INDEPENDENTE",
+      "cnae": "7739-0/03",
+      "icms": false,
+      "subitens": [
+        "03.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "LOCUTOR(A) DE MENSAGENS FONADAS E AO VIVO INDEPENDENTE",
+      "cnae": "9609-2/99",
+      "icms": false,
+      "subitens": [
+        "17.06",
+        "13.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "MÁGICO(A) INDEPENDENTE",
+      "cnae": "9329-8/99",
+      "icms": false,
+      "subitens": [
+        "12.17"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MANICURE/PEDICURE INDEPENDENTE",
+      "cnae": "9602-5/01",
+      "icms": false,
+      "subitens": [
+        "06.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MAQUIADOR(A) INDEPENDENTE",
+      "cnae": "9602-5/02",
+      "icms": false,
+      "subitens": [
+        "06.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MARCENEIRO(A) SOB ENCOMENDA OU NÃO, INDEPENDENTE",
+      "cnae": "3101-2/00",
+      "icms": true,
+      "subitens": [
+        "14.13"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "MECÂNICO(A) DE MOTOCICLETAS E MOTONETAS INDEPENDENTE",
+      "cnae": "4543-9/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MECÂNICO(A) DE VEÍCULOS INDEPENDENTE",
+      "cnae": "4520-0/01",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MERGULHADOR(A) (ESCAFANDRISTA) INDEPENDENTE",
+      "cnae": "7490-1/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "07.21"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MONTADOR(A) DE MÓVEIS INDEPENDENTE",
+      "cnae": "3329-5/01",
+      "icms": false,
+      "subitens": [
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MONTADOR(A) E INSTALADOR DE SISTEMAS E EQUIPAMENTOS DE ILUMINAÇÃO E SINALIZAÇÃO EM VIAS PÚBLICAS, PORTOS E AEROPORTOS INDEPENDENTE",
+      "cnae": "4329-1/04",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "14.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MOTOBOY INDEPENDENTE",
+      "cnae": "5320-2/02",
+      "icms": false,
+      "subitens": [
+        "26.01",
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "MOTORISTA (POR APLICATIVO OU NÃO) INDEPENDENTE",
+      "cnae": "4923-0/02",
+      "icms": true,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "MOTOTAXISTA INDEPENDENTE",
+      "cnae": "4923-0/01",
+      "icms": false,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "ORGANIZADOR(A) DE EXCURSÕES EM VEÍCULO PRÓPRIO, MUNICIPAL INDEPENDENTE",
+      "cnae": "4929-9/03",
+      "icms": false,
+      "subitens": [
+        "09.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "OURIVES INDEPENDENTE",
+      "cnae": "9529-1/06",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "39.01"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "PANFLETEIRO(A) INDEPENDENTE",
+      "cnae": "7319-0/02",
+      "icms": false,
+      "subitens": [
+        "17.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PASTILHEIRO(A) INDEPENDENTE",
+      "cnae": "4330-4/05",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PEDREIRO INDEPENDENTE",
+      "cnae": "4399-1/03",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PINTOR(A) DE AUTOMÓVEIS INDEPENDENTE",
+      "cnae": "4520-0/02",
+      "icms": false,
+      "subitens": [
+        "14.12",
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PINTOR(A) DE PAREDE INDEPENDENTE",
+      "cnae": "4330-4/04",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PISCINEIRO(A) INDEPENDENTE",
+      "cnae": "8129-0/00",
+      "icms": false,
+      "subitens": [
+        "07.10"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PIZZAIOLO(A) EM DOMICÍLIO INDEPENDENTE",
+      "cnae": "5620-1/02",
+      "icms": true,
+      "subitens": [
+        "17.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "POCEIRO/CISTERNEIRO/CACIMBEIRO INDEPENDENTE",
+      "cnae": "4399-1/05",
+      "icms": false,
+      "subitens": [
+        "07.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PRESTADOR(A) DE SERVIÇOS DE COLHEITA SOB CONTRATO DE EMPREITADA INDEPENDENTE",
+      "cnae": "0161-0/03",
+      "icms": false,
+      "subitens": [
+        "07.16"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "PRESTADOR(A) DE SERVIÇOS DE PODA SOB CONTRATO DE EMPREITADA INDEPENDENTE",
+      "cnae": "0161-0/02",
+      "icms": false,
+      "subitens": [
+        "07.11"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "PRESTADOR(A) DE SERVIÇOS DE PREPARAÇÃO DE TERRENOS SOB CONTRATO DE EMPREITADA INDEPENDENTE",
+      "cnae": "0161-0/03",
+      "icms": false,
+      "subitens": [
+        "07.16"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "PRESTADOR(A) DE SERVIÇOS DE ROÇAGEM, DESTOCAMENTO, LAVRAÇÃO, GRADAGEM E SULCAMENTO SOB CONTRATO DE EMPREITADA INDEPENDENTE",
+      "cnae": "0161-0/03",
+      "icms": false,
+      "subitens": [
+        "07.16"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "PRESTADOR(A) DE SERVIÇOS DE SEMEADURA SOB CONTRATO DE EMPREITADA INDEPENDENTE",
+      "cnae": "0161-0/03",
+      "icms": false,
+      "subitens": [
+        "07.16"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "PROFESSOR(A) PARTICULAR INDEPENDENTE",
+      "cnae": "8599-6/99",
+      "icms": false,
+      "subitens": [
+        "08.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROMOTOR(A) DE EVENTOS INDEPENDENTE",
+      "cnae": "8230-0/01",
+      "icms": false,
+      "subitens": [
+        "17.10",
+        "17.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROMOTOR(A) DE TURISMO LOCAL INDEPENDENTE",
+      "cnae": "7990-2/00",
+      "icms": false,
+      "subitens": [
+        "09.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROMOTOR(A) DE VENDAS INDEPENDENTE",
+      "cnae": "7319-0/02",
+      "icms": false,
+      "subitens": [
+        "17.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE ALBERGUE NÃO ASSISTENCIAL INDEPENDENTE",
+      "cnae": "5590-6/01",
+      "icms": false,
+      "subitens": [
+        "09.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE CAMPING INDEPENDENTE",
+      "cnae": "5590-6/02",
+      "icms": false,
+      "subitens": [
+        "09.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE CARRO DE SOM PARA FINS PUBLICITÁRIOS INDEPENDENTE",
+      "cnae": "7319-0/99",
+      "icms": false,
+      "subitens": [
+        "17.06"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE CASAS DE FESTAS E EVENTOS INDEPENDENTE",
+      "cnae": "8230-0/02",
+      "icms": false,
+      "subitens": [
+        "03.03",
+        "17.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE ESTACIONAMENTO DE VEÍCULOS INDEPENDENTE",
+      "cnae": "5223-1/00",
+      "icms": false,
+      "subitens": [
+        "11.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE FLIPERAMA INDEPENDENTE",
+      "cnae": "9329-8/04",
+      "icms": false,
+      "subitens": [
+        "12.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE HOSPEDARIA INDEPENDENTE",
+      "cnae": "5590-6/99",
+      "icms": false,
+      "subitens": [
+        "09.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE PENSÃO INDEPENDENTE",
+      "cnae": "5590-6/03",
+      "icms": false,
+      "subitens": [
+        "09.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE SALA DE ACESSO À INTERNET INDEPENDENTE",
+      "cnae": "8299-7/07",
+      "icms": false,
+      "subitens": [
+        "12.09",
+        "17.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "PROPRIETÁRIO(A) DE SALÃO DE JOGOS DE SINUCA E BILHAR INDEPENDENTE",
+      "cnae": "9329-8/03",
+      "icms": false,
+      "subitens": [
+        "12.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RECARREGADOR(A) DE CARTUCHOS PARA EQUIPAMENTOS DE INFORMÁTICA INDEPENDENTE",
+      "cnae": "4751-2/02",
+      "icms": true,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RECICLADOR(A) DE BORRACHA, MADEIRA, PAPEL E VIDRO INDEPENDENTE",
+      "cnae": "3839-4/99",
+      "icms": true,
+      "subitens": [
+        "07.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RECICLADOR (A) DE MATERIAIS METÁLICOS, EXCETO ALUMÍNIO INDEPENDENTE",
+      "cnae": "3831-9/99",
+      "icms": true,
+      "subitens": [
+        "07.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RECICLADOR (A) DE MATERIAIS PLÁSTICOS INDEPENDENTE",
+      "cnae": "3832-7/00",
+      "icms": true,
+      "subitens": [
+        "07.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RECICLADOR (A) DE SUCATAS DE ALUMÍNIO INDEPENDENTE",
+      "cnae": "3831-9/01",
+      "icms": true,
+      "subitens": [
+        "07.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RELOJOEIRO(A) INDEPENDENTE",
+      "cnae": "9529-1/03",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE APARELHOS E EQUIPAMENTOS PARA DISTRIBUIÇÃO E CONTROLE DE ENERGIA ELÉTRICA INDEPENDENTE",
+      "cnae": "3313-9/99",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR (A) DE ARTIGOS DE TAPEÇARIA INDEPENDENTE",
+      "cnae": "9529-1/05",
+      "icms": false,
+      "subitens": [
+        "14.11"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE ARTIGOS E ACESSÓRIOS DO VESTUÁRIO INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.09"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE BALANÇAS INDUSTRIAIS E COMERCIAIS INDEPENDENTE",
+      "cnae": "3314-7/10",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE BATERIAS E ACUMULADORES ELÉTRICOS, EXCETO PARA VEÍCULOS, INDEPENDENTE",
+      "cnae": "3313-9/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE BICICLETA INDEPENDENTE",
+      "cnae": "9529-1/04",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE BRINQUEDOS INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE CORDAS, VELAMES E LONAS INDEPENDENTE",
+      "cnae": "3319-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE EMBARCAÇÕES PARA ESPORTE E LAZER INDEPENDENTE",
+      "cnae": "3317-1/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE EQUIPAMENTOS ESPORTIVOS INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE EQUIPAMENTOS HIDRÁULICOS E PNEUMÁTICOS, EXCETO VÁLVULAS, INDEPENDENTE",
+      "cnae": "3314-7/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE EQUIPAMENTOS MÉDICO-HOSPITALARES NÃO ELETRÔNICOS INDEPENDENTE",
+      "cnae": "3319-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE EXTINTOR DE INCÊNDIO INDEPENDENTE",
+      "cnae": "3314-7/10",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE FILTROS INDUSTRIAIS INDEPENDENTE",
+      "cnae": "3314-7/10",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE GERADORES, TRANSFORMADORES E MOTORES ELÉTRICOS INDEPENDENTE",
+      "cnae": "3313-9/01",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE GUARDA CHUVA E SOMBRINHAS INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE INSTRUMENTOS MUSICAIS INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS DE ESCREVER, CALCULAR E DE OUTROS EQUIPAMENTOS NÃO ELETRÔNICOS PARA ESCRITÓRIO INDEPENDENTE",
+      "cnae": "3314-7/09",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS E APARELHOS DE REFRIGERAÇÃO E VENTILAÇÃO PARA USO INDUSTRIAL E COMERCIAL INDEPENDENTE",
+      "cnae": "3314-7/07",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS GRÁFICA INDEPENDENTE",
+      "cnae": "3314-7/99",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA A INDÚSTRIA DA MADEIRA INDEPENDENTE",
+      "cnae": "3314-7/99",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA A INDÚSTRIA TÊXTIL, DO VESTUÁRIO, DO COURO E CALÇADOS INDEPENDENTE",
+      "cnae": "3314-7/20",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA AGRICULTURA E PECUÁRIA INDEPENDENTE",
+      "cnae": "3314-7/11",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA AS INDÚSTRIAS DE ALIMENTOS, BEBIDAS E FUMO INDEPENDENTE",
+      "cnae": "3314-7/19",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) INDEPENDENTE",
+      "cnae": "3314-7/01",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial",
+      "observacao": "Texto truncado no PDF oficial; no Portal do Empreendedor (gov.br) aparece como \"REPARADOR(A) INDEPENDENTE DE MÁQUINAS MOTRIZES NÃO ELÉTRICAS\"."
+    },
+    {
+      "ocupacao": "REPARADOR(A) INDEPENDENTE",
+      "cnae": "3314-7/10",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial",
+      "observacao": "Texto truncado no PDF oficial e também no Portal do Empreendedor; a subclasse é de manutenção de máquinas e equipamentos de uso geral."
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS PARA ENCADERNAÇÃO INDEPENDENTE",
+      "cnae": "3314-7/99",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÁQUINAS, APARELHOS E EQUIPAMENTOS PARA INSTALAÇÕES TÉRMICAS INDEPENDENTE",
+      "cnae": "3314-7/06",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE MÓVEIS INDEPENDENTE",
+      "cnae": "9529-1/05",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE PANELAS (PANELEIRO) INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE TANQUES, RESERVATÓRIOS METÁLICOS E CALDEIRAS, EXCETO PARA VEÍCULOS, INDEPENDENTE",
+      "cnae": "3311-2/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE TOLDOS E PERSIANAS INDEPENDENTE",
+      "cnae": "9529-1/05",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE TONÉIS, BARRIS E PALETES DE MADEIRA INDEPENDENTE",
+      "cnae": "3319-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE TRATORES AGRÍCOLAS INDEPENDENTE",
+      "cnae": "3314-7/12",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REPARADOR(A) DE VEÍCULOS DE TRAÇÃO ANIMAL INDEPENDENTE",
+      "cnae": "3319-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RESTAURADOR(A) DE INSTRUMENTOS MUSICAIS HISTÓRICOS INDEPENDENTE",
+      "cnae": "3319-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RESTAURADOR(A) INDEPENDENTE",
+      "cnae": "3319-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RESTAURADOR(A) DE LIVROS INDEPENDENTE",
+      "cnae": "9529-1/99",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RESTAURADOR(A) DE OBRAS DE ARTE INDEPENDENTE",
+      "cnae": "9002-7/02",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "RETIFICADOR(A) DE MOTORES PARA VEÍCULOS AUTOMOTORES INDEPENDENTE",
+      "cnae": "2950-6/00",
+      "icms": false,
+      "subitens": [
+        "14.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "REVELADOR(A) FOTOGRÁFICO INDEPENDENTE",
+      "cnae": "7420-0/03",
+      "icms": false,
+      "subitens": [
+        "13.03"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "SAPATEIRO(A)",
+      "cnae": "9529-1/01",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial",
+      "observacao": "No PDF oficial a ocupação aparece sem o termo \"INDEPENDENTE\"."
+    },
+    {
+      "ocupacao": "SERIGRAFISTA INDEPENDENTE",
+      "cnae": "1813-0/99",
+      "icms": true,
+      "subitens": [
+        "13.05"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "SERIGRAFISTA PUBLICITÁRIO INDEPENDENTE",
+      "cnae": "1813-0/01",
+      "icms": true,
+      "subitens": [
+        "13.05",
+        "24.01"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "SERRALHEIRO(A), EXCETO PARA ESQUADRIAS, SOB ENCOMENDA OU NÃO, INDEPENDENTE",
+      "cnae": "2542-0/00",
+      "icms": true,
+      "subitens": [
+        "14.13"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "SINTEQUEIRO(A) INDEPENDENTE",
+      "cnae": "4330-4/05",
+      "icms": false,
+      "subitens": [
+        "07.07"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "SOLDADOR(A)/BRASADOR(A) INDEPENDENTE",
+      "cnae": "2539-0/01",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TATUADOR(A) INDEPENDENTE",
+      "cnae": "9609-2/06",
+      "icms": false,
+      "subitens": [
+        "06.06"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "TAXISTA INDEPENDENTE",
+      "cnae": "4923-0/01",
+      "icms": false,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TÉCNICO(A) DE SONORIZAÇÃO E DE ILUMINAÇÃO INDEPENDENTE",
+      "cnae": "9001-9/06",
+      "icms": false,
+      "subitens": [
+        "12.14"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TÉCNICO(A) DE MANUTENÇÃO DE COMPUTADOR INDEPENDENTE",
+      "cnae": "9511-8/00",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TÉCNICO(A) DE MANUTENÇÃO DE ELETRODOMÉSTICOS INDEPENDENTE",
+      "cnae": "9521-5/00",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TÉCNICO(A) DE MANUTENÇÃO DE TELEFONIA INDEPENDENTE",
+      "cnae": "9512-6/00",
+      "icms": false,
+      "subitens": [
+        "14.01",
+        "14.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TELHADOR(A) INDEPENDENTE",
+      "cnae": "4399-1/99",
+      "icms": false,
+      "subitens": [
+        "07.02",
+        "07.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TINTUREIRO(A) INDEPENDENTE",
+      "cnae": "9601-7/02",
+      "icms": false,
+      "subitens": [
+        "14.10"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TORNEIRO(A) MECÂNICO INDEPENDENTE",
+      "cnae": "2539-0/01",
+      "icms": false,
+      "subitens": [
+        "14.05"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TOSADOR(A) DE ANIMAIS DOMÉSTICOS INDEPENDENTE",
+      "cnae": "9609-2/08",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TOSQUIADOR(A) INDEPENDENTE",
+      "cnae": "0162-8/02",
+      "icms": false,
+      "subitens": [
+        "05.08"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) AQUAVIÁRIO PARA PASSEIOS TURÍSTICOS INDEPENDENTE",
+      "cnae": "5099-8/01",
+      "icms": false,
+      "subitens": [
+        "16.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) ESCOLAR INDEPENDENTE",
+      "cnae": "4924-8/00",
+      "icms": false,
+      "subitens": [
+        "16.01",
+        "16.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) DE MUDANÇAS INDEPENDENTE",
+      "cnae": "4930-2/04",
+      "icms": true,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) MUNICIPAL DE CARGAS NÃO PERIGOSAS (CARRETO) INDEPENDENTE",
+      "cnae": "4930-2/01",
+      "icms": false,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) MUNICIPAL COLETIVO DE PASSAGEIROS SOB FRETE INDEPENDENTE",
+      "cnae": "4929-9/01",
+      "icms": false,
+      "subitens": [
+        "16.01",
+        "16.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) MUNICIPAL DE TRAVESSIA POR NAVEGAÇÃO INDEPENDENTE",
+      "cnae": "5091-2/01",
+      "icms": false,
+      "subitens": [
+        "16.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR(A) MUNICIPAL HIDROVIÁRIO DE CARGAS INDEPENDENTE",
+      "cnae": "5021-1/01",
+      "icms": false,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "interpretacao"
+    },
+    {
+      "ocupacao": "VIDRACEIRO DE AUTOMÓVEIS INDEPENDENTE",
+      "cnae": "4520-0/01",
+      "icms": false,
+      "subitens": [
+        "14.01"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "VIDRACEIRO DE EDIFICAÇÕES INDEPENDENTE",
+      "cnae": "4330-4/99",
+      "icms": false,
+      "subitens": [
+        "07.06",
+        "07.02"
+      ],
+      "fonte": "oficial"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA - MUNICIPAL",
+      "cnae": "4930-2/01",
+      "icms": false,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial",
+      "tabela": "B"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA - PRODUTOS PERIGOSOS",
+      "cnae": "4930-2/03",
+      "icms": true,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "interpretacao",
+      "tabela": "B"
+    },
+    {
+      "ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA - MUDANÇAS",
+      "cnae": "4930-2/04",
+      "icms": true,
+      "subitens": [
+        "16.02"
+      ],
+      "fonte": "oficial",
+      "tabela": "B"
+    }
+  ]
+}
