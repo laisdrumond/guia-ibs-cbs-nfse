@@ -1015,6 +1015,9 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     timer = setTimeout(() => { if (DATA) renderResultados(buscar(e.target.value), e.target.value); }, 120);
   });
   let timerM = null;
+  // com um serviço já escolhido, clicar na busca seleciona o texto: é só digitar outro serviço para trocar
+  $('#busca-manual').addEventListener('focus', e => { if (atual) setTimeout(() => e.target.select(), 0); });
+  $('#busca-manual').addEventListener('click', e => { if (atual && e.target.value === atual.d) e.target.select(); });
   $('#busca-manual').addEventListener('input', e => {
     clearTimeout(timerM);
     timerM = setTimeout(() => { if (DATA) renderResultados(buscar(e.target.value), e.target.value, $('#results-manual'), escolherServico); }, 120);
@@ -1039,8 +1042,7 @@ footer small { display: block; margin-top: .6rem; color: #CFC2E6; font-size: .85
     const c = calcCodigos(atual);
     const nbs = c.nbsList.length > 1 ? `<p class="ajuda">Este serviço admite ${c.nbsList.length} itens NBS. Toque no que descreve o que você fez nesta nota: os códigos dos passos seguintes mudam conforme o item.</p><div class="resp">${c.nbsList.map(n => optNbs(n, c)).join('')}</div>` : '';
     const avisoMei = regime === 'mei' && DATA && DATA.mei ? (meiOk(atual) ? `<p class="ajuda">Ocupação do MEI: <b>${esc(meiOcup(atual).join(' · ').toLowerCase())}</b>.</p>` : '<div class="note warn">Esta atividade <b>não está na lista de ocupações permitidas ao MEI</b> (Anexo XI da Resolução CGSN 140/2018). Fale com a Custom antes de emitir.</div>') : '';
-    el.innerHTML = `<div class="card-serv"><div class="cab"><span class="code">${esc(atual.c)}</span><b>${esc(atual.d)}</b><button type="button" class="trocar" id="trocar-serv">Trocar serviço</button></div>${avisoMei}${nbs}<p class="ajuda">Os códigos deste serviço aparecem nos passos destacados em verde, prontos para copiar. Cliente no exterior? Veja a <a href="#detalhe">consulta detalhada</a>.</p></div>`;
-    $('#trocar-serv').addEventListener('click', () => { atual = null; nbsSel = null; $('#busca-manual').value = ''; renderEscolha(); renderManual(); $('#busca-manual').focus(); });
+    el.innerHTML = `<div class="card-serv"><div class="cab"><span class="code">${esc(atual.c)}</span><b>${esc(atual.d)}</b></div>${avisoMei}${nbs}<p class="ajuda">Os códigos deste serviço aparecem nos passos destacados em verde, prontos para copiar. Para trocar de serviço, é só digitar outro na busca acima. Cliente no exterior? Veja a <a href="#detalhe">consulta detalhada</a>.</p></div>`;
     ligarNbs(el);
   }
   // escolha do item NBS (no cartão do serviço ou no passo do NBS): sincroniza manual e consulta detalhada
